@@ -10,8 +10,8 @@ export const PROFILE = {
     github: "https://github.com/AMpanda07",
     repoUrl: "https://github.com/AMpanda07/portfolio",
     liveUrl: "https://ayushman-panda-portfolio-ayushmans-projects-254c2b11.vercel.app",
-    leetcode: "https://leetcode.com/u/AMpanda07",
-    leetcodeUsername: "AMpanda07",
+    leetcode: "https://leetcode.com/u/curiostatics",
+    leetcodeUsername: "curiostatics",
     linkedin: "https://linkedin.com",
     x: "https://x.com",
 };

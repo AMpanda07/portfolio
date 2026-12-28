@@ -12,7 +12,7 @@ function toLevel(count) {
 }
 export async function GET(request) {
     const { searchParams } = new URL(request.url);
-    const username = searchParams.get("username") || "AMpanda07";
+    const username = searchParams.get("username") || "curiostatics";
     const query = `
     query userProfileCalendar($username: String!, $year: Int) {
       matchedUser(username: $username) {

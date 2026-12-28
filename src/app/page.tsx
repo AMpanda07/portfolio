@@ -1,6 +1,7 @@
 import { Navbar } from "@/components/portfolio/Navbar";
 import { HeroSection } from "@/components/portfolio/HeroSection";
 import { ProjectsSection } from "@/components/portfolio/ProjectsSection";
+import { ActivityCalendarsSection } from "@/components/portfolio/ActivityCalendarsSection";
 import { AboutContactSection } from "@/components/portfolio/AboutContactSection";
 
 export default function Home() {
@@ -10,6 +11,7 @@ export default function Home() {
       <main>
         <HeroSection />
         <ProjectsSection />
+        <ActivityCalendarsSection />
         <AboutContactSection />
       </main>
     </div>

@@ -18,6 +18,8 @@ export const PROFILE = {
   traits: ["Developer", "Anime Fan", "Gamer", "Learner"],
   email: "mailto:ayushmanpanda120@gmail.com",
   github: "https://github.com/AMpanda07",
+  leetcode: "https://leetcode.com/u/AMpanda07",
+  leetcodeUsername: "AMpanda07",
   linkedin: "https://linkedin.com",
   x: "https://x.com",
 };

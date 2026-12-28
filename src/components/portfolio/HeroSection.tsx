@@ -57,42 +57,10 @@ export function HeroSection() {
           </div>
         </div>
 
-        {/* Right: Minimal Geometric Sketch Frame & Japanese Marginalia (No Characters) */}
+        {/* Right: Minimal Marginalia */}
         <div className="relative flex items-center justify-center md:col-span-5">
           <div className="relative flex h-64 w-full max-w-[300px] items-center justify-center">
-            {/* Crimson Geometric Frame */}
-            <svg
-              aria-hidden="true"
-              viewBox="0 0 260 220"
-              fill="none"
-              className="h-full w-full text-[#9f2d2d]/75 dark:text-rose-400/70"
-            >
-              <path
-                d="M42 46 L202 22 L202 184 L42 184 Z"
-                stroke="currentColor"
-                strokeWidth="1.25"
-              />
-              <path
-                d="M28 168 L224 168"
-                stroke="currentColor"
-                strokeWidth="0.9"
-                strokeDasharray="3 4"
-              />
-              {/* 4-point sparkle accent */}
-              <path
-                d="M36 62 L39 70 L47 73 L39 76 L36 84 L33 76 L25 73 L33 70 Z"
-                stroke="#292524"
-                strokeWidth="1"
-                fill="none"
-              />
-              <path
-                d="M24 148 L24 156 M20 152 L28 152"
-                stroke="#57534e"
-                strokeWidth="1"
-              />
-            </svg>
-
-            {/* Minimal Center Note inside Frame */}
+            {/* Minimal Center Note */}
             <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center text-center">
               <span className="font-mono text-xs uppercase tracking-[0.22em] text-stone-500 dark:text-stone-400">
                 sketchbook

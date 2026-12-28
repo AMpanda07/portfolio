@@ -12,29 +12,20 @@ export function HeroSection() {
   return (
     <section
       id="top"
-      className="relative border-b-2 border-zinc-900 px-6 py-20 md:py-28"
+      className="border-b border-dashed border-zinc-300 px-6 py-20 md:py-28"
     >
-      <div className="mx-auto max-w-5xl">
-        {/* Raw margin note */}
-        <div className="mb-8 flex flex-wrap items-center justify-between gap-4 border-b border-dashed border-zinc-400 pb-4 font-mono text-xs text-zinc-600">
-          <span>{`// ${PROFILE.name} (${PROFILE.handle}) — sketchbook & index`}</span>
-          <span className="inline-flex items-center gap-2 border border-zinc-900 bg-[#fbf9f4] px-2.5 py-1 text-zinc-900 shadow-[2px_2px_0px_#18181b]">
-            <span className="h-2 w-2 rounded-full bg-emerald-600" />
-            {PROFILE.availability}
-          </span>
-        </div>
-
-        <div className="max-w-3xl space-y-8">
+      <div className="mx-auto max-w-4xl">
+        <div className="max-w-2xl space-y-7">
           <TextEffect
             per="word"
             preset="slide"
             as="p"
-            className="font-mono text-xs uppercase tracking-[0.18em] text-zinc-600"
+            className="font-mono text-xs text-zinc-500"
           >
-            fig. 00 — hand-coded software, zero bloat
+            {`${PROFILE.name} — ${PROFILE.handle}`}
           </TextEffect>
 
-          <h1 className="text-4xl font-bold tracking-tight text-zinc-900 sm:text-6xl lg:leading-[1.08]">
+          <h1 className="text-4xl font-semibold tracking-tight text-zinc-900 sm:text-5xl lg:leading-[1.12]">
             I sketch &amp; ship{" "}
             <AnnotatedText
               variant="underline"
@@ -47,7 +38,7 @@ export function HeroSection() {
             software with{" "}
             <AnnotatedText
               variant="highlight"
-              color="text-amber-300/70"
+              color="text-amber-300/60"
               delay={0.55}
               duration={0.65}
             >
@@ -57,9 +48,9 @@ export function HeroSection() {
           </h1>
 
           {/* Morphing Role Line */}
-          <div className="flex flex-wrap items-center gap-2 font-mono text-sm text-zinc-700 sm:text-base">
-            <span>role :=</span>
-            <span className="inline-flex min-w-[205px] items-center border-b-2 border-dashed border-zinc-900 pb-0.5 font-semibold text-zinc-950">
+          <div className="flex flex-wrap items-center gap-2 font-mono text-sm text-zinc-600">
+            <span>role:</span>
+            <span className="inline-flex min-w-[200px] items-center border-b border-dashed border-zinc-500 pb-0.5 font-medium text-zinc-900">
               <TextMorph
                 words={PROFILE.roles}
                 interval={2600}
@@ -68,72 +59,45 @@ export function HeroSection() {
             </span>
           </div>
 
-          <p className="max-w-xl text-base leading-relaxed text-zinc-700 sm:text-lg">
+          <p className="max-w-xl text-base leading-7 text-zinc-700">
             No sterile templates. I build fast full-stack web apps, sharp UI
             systems, and raw interactive experiments that feel{" "}
-            <AnnotatedText
-              variant="wavy"
-              color="text-blue-600"
-              delay={0.75}
-            >
+            <AnnotatedText variant="wavy" color="text-blue-600" delay={0.75}>
               alive
             </AnnotatedText>{" "}
             under your cursor.
           </p>
 
-          {/* Magnetic Buttons with hard ink shadows + skiper-ui underline link */}
+          {/* Minimal Magnetic Buttons + skiper-ui underline link */}
           <div className="flex flex-wrap items-center gap-5 pt-2">
-            <Magnetic intensity={0.4} range={110}>
+            <Magnetic intensity={0.35} range={100}>
               <a
                 href="#projects"
-                className="inline-flex items-center gap-2 border-2 border-zinc-900 bg-zinc-900 px-5 py-3 font-mono text-xs font-semibold uppercase tracking-wider text-[#f6f3eb] shadow-[4px_4px_0px_#d97706] transition-transform active:translate-x-[2px] active:translate-y-[2px]"
+                className="inline-flex items-center gap-2 border border-zinc-900 bg-zinc-900 px-4 py-2.5 font-mono text-xs text-[#faf8f2] transition-colors hover:bg-zinc-800"
               >
-                See Selected Work
-                <ArrowDownRight className="h-4 w-4" />
+                selected work
+                <ArrowDownRight className="h-3.5 w-3.5" />
               </a>
             </Magnetic>
 
-            <Magnetic intensity={0.35} range={100}>
+            <Magnetic intensity={0.3} range={90}>
               <a
                 href="#contact"
-                className="inline-flex items-center gap-2 border-2 border-zinc-900 bg-[#fbf9f4] px-5 py-3 font-mono text-xs font-semibold uppercase tracking-wider text-zinc-900 shadow-[4px_4px_0px_#18181b] transition-colors hover:bg-amber-200 active:translate-x-[2px] active:translate-y-[2px]"
+                className="inline-flex items-center gap-2 border border-zinc-900 bg-[#faf8f2] px-4 py-2.5 font-mono text-xs text-zinc-900 transition-colors hover:bg-zinc-100"
               >
-                Ping Me
-                <ArrowUpRight className="h-4 w-4" />
+                ping me
+                <ArrowUpRight className="h-3.5 w-3.5" />
               </a>
             </Magnetic>
 
             <Link002
               href={PROFILE.github}
-              className="font-mono text-xs font-semibold text-zinc-800 hover:text-zinc-950"
+              className="font-mono text-xs text-zinc-700 hover:text-zinc-950"
             >
               github.com/{PROFILE.handle}
             </Link002>
           </div>
         </div>
-
-        {/* Hand-drawn margin doodle */}
-        <svg
-          aria-hidden="true"
-          viewBox="0 0 180 48"
-          fill="none"
-          className="mt-12 h-10 w-44 text-zinc-500"
-        >
-          <path
-            d="M4 26 C 36 10, 68 38, 102 20 C 128 6, 152 28, 172 18"
-            stroke="currentColor"
-            strokeWidth="1.6"
-            strokeLinecap="round"
-            strokeDasharray="4 4"
-          />
-          <path
-            d="M164 13 L 174 18 L 166 26"
-            stroke="currentColor"
-            strokeWidth="1.6"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          />
-        </svg>
       </div>
     </section>
   );

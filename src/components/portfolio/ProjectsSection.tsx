@@ -17,16 +17,14 @@ export function ProjectsSection() {
   return (
     <section
       id="projects"
-      className="border-b-2 border-zinc-900 px-6 py-20 md:py-24"
+      className="border-b border-dashed border-zinc-300 px-6 py-16 md:py-20"
     >
-      <div className="mx-auto max-w-5xl">
-        <div className="mb-12 flex flex-col justify-between gap-4 md:flex-row md:items-end">
-          <div className="space-y-2">
-            <p className="font-mono text-xs uppercase tracking-[0.18em] text-zinc-600">
-              fig. 01 — selected builds
-            </p>
-            <h2 className="text-3xl font-bold tracking-tight text-zinc-900 sm:text-4xl">
-              Sketchbook{" "}
+      <div className="mx-auto max-w-4xl">
+        <div className="mb-10 flex flex-col justify-between gap-3 md:flex-row md:items-end">
+          <div className="space-y-1.5">
+            <p className="font-mono text-xs text-zinc-500">01 / work</p>
+            <h2 className="text-2xl font-semibold tracking-tight text-zinc-900 sm:text-3xl">
+              Selected{" "}
               <AnnotatedText
                 variant="underline"
                 color="text-rose-600"
@@ -37,13 +35,13 @@ export function ProjectsSection() {
             </h2>
           </div>
 
-          <p className="max-w-sm font-mono text-xs leading-relaxed text-zinc-600">
-            Drag cards or use the arrows below to flip through recent work.
+          <p className="font-mono text-xs text-zinc-500">
+            drag or use arrows to flip pages
           </p>
         </div>
 
         {/* Motion Primitives Carousel */}
-        <div className="relative pb-14">
+        <div className="relative pb-12">
           <Carousel>
             <CarouselContent className="-ml-5">
               {PROJECTS.map((project, idx) => (
@@ -51,17 +49,17 @@ export function ProjectsSection() {
                   key={project.id}
                   className="basis-full pl-5 md:basis-1/2"
                 >
-                  <article className="flex h-full flex-col justify-between border-2 border-zinc-900 bg-[#fbf9f4] p-6 shadow-[5px_5px_0px_#18181b] transition-transform hover:-translate-y-0.5">
+                  <article className="flex h-full flex-col justify-between border border-zinc-900/80 bg-[#fcfbf7] p-6">
                     <div className="space-y-4">
-                      <div className="flex items-center justify-between border-b border-dashed border-zinc-400 pb-3 font-mono text-xs text-zinc-600">
-                        <span className="border border-zinc-900 bg-amber-200 px-2 py-0.5 font-semibold text-zinc-900">
+                      <div className="flex items-center justify-between border-b border-dashed border-zinc-300 pb-2.5 font-mono text-xs text-zinc-500">
+                        <span>
                           #{String(idx + 1).padStart(2, "0")} · {project.category}
                         </span>
                         <span>{project.year}</span>
                       </div>
 
                       <div>
-                        <h3 className="text-xl font-bold tracking-tight text-zinc-900">
+                        <h3 className="text-lg font-semibold tracking-tight text-zinc-900">
                           {project.title}
                         </h3>
                         <p className="mt-2 text-sm leading-relaxed text-zinc-700">
@@ -69,22 +67,22 @@ export function ProjectsSection() {
                         </p>
                       </div>
 
-                      <ul className="space-y-1.5 border-t border-dashed border-zinc-300 pt-3 font-mono text-xs text-zinc-700">
+                      <ul className="space-y-1 border-t border-dashed border-zinc-300 pt-3 font-mono text-xs text-zinc-600">
                         {project.highlights.map((item) => (
                           <li key={item} className="flex items-start gap-2">
-                            <span className="text-rose-600">-&gt;</span>
+                            <span className="text-rose-600">-</span>
                             <span>{item}</span>
                           </li>
                         ))}
                       </ul>
                     </div>
 
-                    <div className="mt-6 flex flex-wrap items-center justify-between gap-4 border-t-2 border-zinc-900 pt-4">
+                    <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-zinc-200 pt-4">
                       <div className="flex flex-wrap gap-1.5">
                         {project.stack.map((tech) => (
                           <span
                             key={tech}
-                            className="border border-zinc-400 bg-[#f6f3eb] px-2 py-0.5 font-mono text-[11px] text-zinc-800"
+                            className="border border-zinc-300 px-2 py-0.5 font-mono text-[11px] text-zinc-700"
                           >
                             {tech}
                           </span>
@@ -92,15 +90,15 @@ export function ProjectsSection() {
                       </div>
 
                       <div className="flex items-center gap-3">
-                        <Magnetic intensity={0.35} range={90}>
+                        <Magnetic intensity={0.3} range={80}>
                           <a
                             href={project.repoUrl}
                             target="_blank"
                             rel="noreferrer"
-                            className="inline-flex items-center gap-1.5 border-2 border-zinc-900 bg-zinc-900 px-3 py-1.5 font-mono text-xs font-semibold text-[#f6f3eb] shadow-[2px_2px_0px_#d97706] hover:bg-zinc-800"
+                            className="inline-flex items-center gap-1.5 border border-zinc-900 bg-zinc-900 px-3 py-1 font-mono text-xs text-[#faf8f2] hover:bg-zinc-800"
                           >
-                            <FolderGit2 className="h-3.5 w-3.5" />
-                            Source
+                            <FolderGit2 className="h-3 w-3" />
+                            source
                             <ArrowUpRight className="h-3 w-3" />
                           </a>
                         </Magnetic>
@@ -108,9 +106,9 @@ export function ProjectsSection() {
                         {project.liveUrl && (
                           <Link001
                             href={project.liveUrl}
-                            className="font-mono text-xs font-semibold text-zinc-900"
+                            className="font-mono text-xs text-zinc-900"
                           >
-                            Live
+                            live
                           </Link001>
                         )}
                       </div>
@@ -122,12 +120,12 @@ export function ProjectsSection() {
 
             <CarouselNavigation
               alwaysShow
-              className="left-auto right-0 top-auto -bottom-12 w-auto translate-y-0 justify-end gap-2 px-0"
-              classNameButton="rounded-none border-2 border-zinc-900 bg-[#fbf9f4] text-zinc-900 shadow-[2px_2px_0px_#18181b] hover:bg-amber-200 dark:bg-[#fbf9f4]"
+              className="left-auto right-0 top-auto -bottom-11 w-auto translate-y-0 justify-end gap-2 px-0"
+              classNameButton="rounded-none border border-zinc-900 bg-[#fcfbf7] text-zinc-900 hover:bg-zinc-100 dark:bg-[#fcfbf7]"
             />
             <CarouselIndicator
-              className="bottom-[-38px] justify-start"
-              classNameButton="h-2.5 w-2.5 rounded-none border border-zinc-900 bg-[#fbf9f4] dark:bg-[#fbf9f4]"
+              className="bottom-[-34px] justify-start"
+              classNameButton="h-2 w-2 rounded-none border border-zinc-800 bg-[#fcfbf7] dark:bg-[#fcfbf7]"
             />
           </Carousel>
         </div>

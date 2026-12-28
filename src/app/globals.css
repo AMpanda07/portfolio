@@ -19,9 +19,9 @@
 }
 
 .bg-sketch-paper {
-  background-color: #f6f3eb;
-  background-image: radial-gradient(#cfc9b8 1px, transparent 1px);
-  background-size: 22px 22px;
+  background-color: #faf8f2;
+  background-image: linear-gradient(to bottom, transparent 27px, #e7e2d5 28px);
+  background-size: 100% 28px;
 }
 
 @theme inline {

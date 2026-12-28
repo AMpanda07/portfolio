@@ -61,7 +61,7 @@ export function FloatingDock() {
           magneticDistance={100}
           variant="solid"
           position="bottom"
-          className="rounded-none border-2 border-zinc-900 bg-[#fbf9f4] shadow-[4px_4px_0px_#18181b]"
+          className="rounded-none border border-zinc-900/80 bg-[#fcfbf7]"
         />
       </div>
     </div>

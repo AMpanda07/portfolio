@@ -1,7 +1,6 @@
 "use client";
 
 import { ArrowRight } from "lucide-react";
-import { AnnotatedText } from "@/components/ui/annotated-text";
 import { TextMorph } from "@/components/ui/text-morph";
 import { TextEffect } from "@/components/ui/text-effect";
 import { Magnetic } from "@/components/ui/magnetic";
@@ -13,9 +12,8 @@ export function HeroSection() {
       id="top"
       className="border-b border-stone-800/35 px-6 py-16 dark:border-stone-700/60 md:py-24"
     >
-      <div className="mx-auto grid max-w-5xl items-center gap-12 md:grid-cols-12">
-        {/* Left: Editorial Intro */}
-        <div className="space-y-6 md:col-span-7">
+      <div className="mx-auto max-w-5xl">
+        <div className="max-w-2xl space-y-6">
           <div className="flex items-center gap-3 text-lg italic text-[#8c2d2d] dark:text-rose-400">
             <span>Hey, I&apos;m</span>
             <span className="h-[1px] w-14 bg-[#8c2d2d]/70 dark:bg-rose-400/70" />
@@ -54,34 +52,6 @@ export function HeroSection() {
                 <ArrowRight className="h-4 w-4" />
               </a>
             </Magnetic>
-          </div>
-        </div>
-
-        {/* Right: Minimal Marginalia */}
-        <div className="relative flex items-center justify-center md:col-span-5">
-          <div className="relative flex h-64 w-full max-w-[300px] items-center justify-center">
-            {/* Minimal Center Note */}
-            <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center text-center">
-              <span className="font-mono text-xs uppercase tracking-[0.22em] text-stone-500 dark:text-stone-400">
-                sketchbook
-              </span>
-              <AnnotatedText
-                variant="underline"
-                color="text-[#9f2d2d]"
-                delay={0.4}
-                className="mt-1 text-lg italic text-stone-800 dark:text-stone-200"
-              >
-                {PROFILE.handle}
-              </AnnotatedText>
-            </div>
-
-            {/* Vertical Japanese Marginalia */}
-            <span
-              style={{ writingMode: "vertical-rl" }}
-              className="absolute -right-2 top-8 select-none font-serif text-sm tracking-[0.35em] text-stone-600 dark:text-stone-400"
-            >
-              また、いつか
-            </span>
           </div>
         </div>
       </div>

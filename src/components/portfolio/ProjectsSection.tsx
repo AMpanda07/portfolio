@@ -1,117 +1,85 @@
 "use client";
 
-import { ArrowUpRight, FolderGit2 } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import {
   Carousel,
   CarouselContent,
   CarouselItem,
   CarouselNavigation,
-  CarouselIndicator,
 } from "@/components/ui/carousel";
 import { Magnetic } from "@/components/ui/magnetic";
 import { AnnotatedText } from "@/components/ui/annotated-text";
 import { Link001 } from "@/components/ui/skiper-ui/skiper40";
-import { PROJECTS } from "@/data/portfolio";
+import { PROJECTS, PROFILE } from "@/data/portfolio";
 
 export function ProjectsSection() {
   return (
     <section
       id="projects"
-      className="border-b border-dashed border-zinc-300 px-6 py-16 md:py-20"
+      className="border-b border-stone-800/25 px-6 py-16 dark:border-stone-700/60 md:py-20"
     >
-      <div className="mx-auto max-w-4xl">
-        <div className="mb-10 flex flex-col justify-between gap-3 md:flex-row md:items-end">
-          <div className="space-y-1.5">
-            <p className="font-mono text-xs text-zinc-500">01 / work</p>
-            <h2 className="text-2xl font-semibold tracking-tight text-zinc-900 sm:text-3xl">
-              Selected{" "}
-              <AnnotatedText
-                variant="underline"
-                color="text-rose-600"
-                delay={0.2}
-              >
-                Projects
-              </AnnotatedText>
-            </h2>
-          </div>
+      <div className="mx-auto max-w-5xl">
+        <div className="mb-10 flex items-baseline justify-between gap-4 border-b border-stone-800/20 pb-3 dark:border-stone-700/60">
+          <h2 className="text-3xl font-semibold italic tracking-tight text-stone-900 dark:text-stone-100">
+            <AnnotatedText
+              variant="underline"
+              color="text-[#9f2d2d]"
+              delay={0.2}
+            >
+              My Projects
+            </AnnotatedText>
+          </h2>
 
-          <p className="font-mono text-xs text-zinc-500">
-            drag or use arrows to flip pages
-          </p>
+          <Link001
+            href={PROFILE.github}
+            className="text-sm italic text-stone-700 hover:text-stone-950 dark:text-stone-300 dark:hover:text-stone-100"
+          >
+            View All
+          </Link001>
         </div>
 
         {/* Motion Primitives Carousel */}
-        <div className="relative pb-12">
+        <div className="relative">
           <Carousel>
-            <CarouselContent className="-ml-5">
-              {PROJECTS.map((project, idx) => (
+            <CarouselContent className="-ml-6">
+              {PROJECTS.map((project) => (
                 <CarouselItem
                   key={project.id}
-                  className="basis-full pl-5 md:basis-1/2"
+                  className="basis-full pl-6 md:basis-1/3"
                 >
-                  <article className="flex h-full flex-col justify-between border border-zinc-900/80 bg-[#fcfbf7] p-6">
-                    <div className="space-y-4">
-                      <div className="flex items-center justify-between border-b border-dashed border-zinc-300 pb-2.5 font-mono text-xs text-zinc-500">
-                        <span>
-                          #{String(idx + 1).padStart(2, "0")} · {project.category}
-                        </span>
-                        <span>{project.year}</span>
-                      </div>
-
-                      <div>
-                        <h3 className="text-lg font-semibold tracking-tight text-zinc-900">
-                          {project.title}
-                        </h3>
-                        <p className="mt-2 text-sm leading-relaxed text-zinc-700">
-                          {project.summary}
-                        </p>
-                      </div>
-
-                      <ul className="space-y-1 border-t border-dashed border-zinc-300 pt-3 font-mono text-xs text-zinc-600">
-                        {project.highlights.map((item) => (
-                          <li key={item} className="flex items-start gap-2">
-                            <span className="text-rose-600">-</span>
-                            <span>{item}</span>
-                          </li>
-                        ))}
-                      </ul>
+                  <article className="group relative flex h-full min-h-[210px] flex-col justify-between border border-stone-800/80 bg-[#f8f4ec]/70 p-5 transition-colors hover:bg-[#fcfaf5] dark:border-stone-600 dark:bg-stone-900/50 dark:hover:bg-stone-900">
+                    <div className="border-l-2 border-stone-800/70 pl-3.5 dark:border-stone-400">
+                      <h3 className="text-xl font-semibold italic tracking-tight text-stone-900 dark:text-stone-100">
+                        {project.title}
+                      </h3>
+                      <p className="mt-1.5 text-sm italic leading-relaxed text-stone-700 dark:text-stone-300">
+                        {project.summary}
+                      </p>
                     </div>
 
-                    <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-zinc-200 pt-4">
+                    <div className="mt-6 flex items-end justify-between gap-3">
                       <div className="flex flex-wrap gap-1.5">
                         {project.stack.map((tech) => (
                           <span
                             key={tech}
-                            className="border border-zinc-300 px-2 py-0.5 font-mono text-[11px] text-zinc-700"
+                            className="rounded-full border border-stone-700/80 px-2.5 py-0.5 text-[11px] italic text-stone-800 dark:border-stone-500 dark:text-stone-200"
                           >
                             {tech}
                           </span>
                         ))}
                       </div>
 
-                      <div className="flex items-center gap-3">
-                        <Magnetic intensity={0.3} range={80}>
-                          <a
-                            href={project.repoUrl}
-                            target="_blank"
-                            rel="noreferrer"
-                            className="inline-flex items-center gap-1.5 border border-zinc-900 bg-zinc-900 px-3 py-1 font-mono text-xs text-[#faf8f2] hover:bg-zinc-800"
-                          >
-                            <FolderGit2 className="h-3 w-3" />
-                            source
-                            <ArrowUpRight className="h-3 w-3" />
-                          </a>
-                        </Magnetic>
-
-                        {project.liveUrl && (
-                          <Link001
-                            href={project.liveUrl}
-                            className="font-mono text-xs text-zinc-900"
-                          >
-                            live
-                          </Link001>
-                        )}
-                      </div>
+                      <Magnetic intensity={0.35} range={70}>
+                        <a
+                          href={project.repoUrl}
+                          target="_blank"
+                          rel="noreferrer"
+                          aria-label={`Open ${project.title}`}
+                          className="inline-flex h-8 w-8 items-center justify-center text-stone-800 transition-transform group-hover:translate-x-0.5 dark:text-stone-200"
+                        >
+                          <ArrowRight className="h-4 w-4" />
+                        </a>
+                      </Magnetic>
                     </div>
                   </article>
                 </CarouselItem>
@@ -119,13 +87,8 @@ export function ProjectsSection() {
             </CarouselContent>
 
             <CarouselNavigation
-              alwaysShow
-              className="left-auto right-0 top-auto -bottom-11 w-auto translate-y-0 justify-end gap-2 px-0"
-              classNameButton="rounded-none border border-zinc-900 bg-[#fcfbf7] text-zinc-900 hover:bg-zinc-100 dark:bg-[#fcfbf7]"
-            />
-            <CarouselIndicator
-              className="bottom-[-34px] justify-start"
-              classNameButton="h-2 w-2 rounded-none border border-zinc-800 bg-[#fcfbf7] dark:bg-[#fcfbf7]"
+              className="left-auto right-0 top-auto -bottom-11 w-auto translate-y-0 justify-end gap-2 px-0 md:hidden"
+              classNameButton="border border-stone-800 bg-[#f8f4ec] text-stone-900 dark:border-stone-600 dark:bg-stone-900 dark:text-stone-100"
             />
           </Carousel>
         </div>

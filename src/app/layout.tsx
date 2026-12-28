@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "AMpanda07 — Sketchbook & Portfolio",
+  title: "Ayushman Panda — Portfolio",
   description:
-    "Minimal, raw hand-drawn portfolio of AMpanda07 — full-stack engineering & tactile web interfaces.",
+    "Portfolio of Ayushman Panda (AMpanda07) — B.Tech CSE student, developer, and anime enthusiast.",
 };
 
 export default function RootLayout({
@@ -14,7 +14,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body className="bg-sketch-paper min-h-screen font-sans text-zinc-900 antialiased selection:bg-amber-300/60 selection:text-zinc-950">
+      <body className="bg-paper-texture min-h-screen font-sans text-stone-900 antialiased selection:bg-[#9f2d2d]/15 selection:text-stone-950 dark:text-stone-100">
         {children}
       </body>
     </html>

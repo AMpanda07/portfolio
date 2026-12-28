@@ -1,37 +1,53 @@
 "use client";
 
-import { Link000, Link001 } from "@/components/ui/skiper-ui/skiper40";
+import { useState, useEffect } from "react";
+import { Moon, Sun } from "lucide-react";
+import { AnnotatedText } from "@/components/ui/annotated-text";
+import { Link000 } from "@/components/ui/skiper-ui/skiper40";
 import { PROFILE } from "@/data/portfolio";
 
 export function Navbar() {
+  const [dark, setDark] = useState(false);
+
+  useEffect(() => {
+    setDark(document.documentElement.classList.contains("dark"));
+  }, []);
+
+  const toggleTheme = () => {
+    const next = !dark;
+    setDark(next);
+    document.documentElement.classList.toggle("dark", next);
+  };
+
   return (
-    <header className="sticky top-0 z-40 border-b border-zinc-300 bg-[#faf8f2]/90 backdrop-blur-sm">
-      <div className="mx-auto flex h-14 max-w-4xl items-center justify-between px-6">
+    <header className="sticky top-0 z-40 border-b border-stone-800/35 bg-[#f4efe6]/90 backdrop-blur-sm dark:border-stone-700/60 dark:bg-[#141311]/90">
+      <div className="mx-auto flex h-16 max-w-5xl items-center justify-between px-6">
         <a
           href="#top"
-          className="font-mono text-sm font-semibold tracking-tight text-zinc-900"
+          className="text-xl font-bold italic tracking-tight text-stone-900 dark:text-stone-100"
         >
-          {PROFILE.handle}
+          {PROFILE.monogram}
         </a>
 
-        <nav className="hidden items-center gap-7 font-mono text-xs text-zinc-600 md:flex">
-          <Link000 href="#projects" className="hover:text-zinc-950">
-            work
+        <nav className="hidden items-center gap-8 text-sm italic text-stone-800 dark:text-stone-200 md:flex">
+          <Link000 href="#top">
+            <AnnotatedText variant="underline" color="text-[#9f2d2d]" delay={0.1}>
+              Home
+            </AnnotatedText>
           </Link000>
-          <Link000 href="#skills" className="hover:text-zinc-950">
-            stack
-          </Link000>
-          <Link000 href="#about" className="hover:text-zinc-950">
-            notes
-          </Link000>
-          <Link000 href="#contact" className="hover:text-zinc-950">
-            ping
-          </Link000>
+          <Link000 href="#projects">Projects</Link000>
+          <Link000 href="#about">About</Link000>
+          <Link000 href="#contact">Contact</Link000>
         </nav>
 
-        <div className="font-mono text-xs text-zinc-800">
-          <Link001 href={PROFILE.github}>github</Link001>
-        </div>
+        <button
+          type="button"
+          onClick={toggleTheme}
+          aria-label="Toggle color theme"
+          className="inline-flex h-8 w-14 items-center justify-start rounded-full border border-stone-800 bg-[#f8f4ec] px-1.5 text-stone-900 transition-colors hover:bg-stone-200/70 dark:justify-end dark:border-stone-500 dark:bg-stone-800 dark:text-stone-100"
+        >
+          {dark ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
+        </button>
       </div>
     </header>
   );

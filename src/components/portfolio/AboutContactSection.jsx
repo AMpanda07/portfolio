@@ -2,6 +2,7 @@
 import { Github, Linkedin, Mail } from "lucide-react";
 import { AnnotatedText } from "@/components/ui/annotated-text";
 import { Magnetic } from "@/components/ui/magnetic";
+import { Link001 } from "@/components/ui/skiper-ui/skiper40";
 import { PROFILE } from "@/data/portfolio";
 export function AboutContactSection() {
     return (<>
@@ -23,6 +24,11 @@ export function AboutContactSection() {
               {PROFILE.traits.map((trait) => (<span key={trait} className="rounded-full border border-stone-800/80 bg-[#f8f4ec] px-3.5 py-1 text-xs italic text-stone-800 dark:border-stone-600 dark:bg-stone-900 dark:text-stone-200">
                   {trait}
                 </span>))}
+            </div>
+
+            <div className="flex flex-wrap items-center gap-6 pt-2 text-sm italic text-stone-800 dark:text-stone-200">
+              <Link001 href={PROFILE.liveUrl}>Live Site</Link001>
+              <Link001 href={PROFILE.repoUrl}>GitHub Repo</Link001>
             </div>
           </div>
 

@@ -1,0 +1,19 @@
+import { NextResponse } from "next/server";
+export async function GET(request) {
+    const { searchParams } = new URL(request.url);
+    const username = searchParams.get("username") || "AMpanda07";
+    try {
+        const res = await fetch(`https://github-contributions-api.jogruber.de/v4/${encodeURIComponent(username)}?y=last`, { next: { revalidate: 3600 } });
+        if (!res.ok) {
+            return NextResponse.json({ total: 0, contributions: [], error: `GitHub API returned ${res.status}` }, { status: 200 });
+        }
+        const data = (await res.json());
+        return NextResponse.json({
+            total: data.total?.lastYear ?? 0,
+            contributions: data.contributions ?? [],
+        });
+    }
+    catch {
+        return NextResponse.json({ total: 0, contributions: [], error: "Unable to reach GitHub contributions API" }, { status: 200 });
+    }
+}

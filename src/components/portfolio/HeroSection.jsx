@@ -1,30 +1,19 @@
 "use client";
-
 import { ArrowRight } from "lucide-react";
 import { TextMorph } from "@/components/ui/text-morph";
 import { TextEffect } from "@/components/ui/text-effect";
 import { Magnetic } from "@/components/ui/magnetic";
 import { PROFILE } from "@/data/portfolio";
-
 export function HeroSection() {
-  return (
-    <section
-      id="top"
-      className="border-b border-stone-800/35 px-6 py-16 dark:border-stone-700/60 md:py-24"
-    >
+    return (<section id="top" className="border-b border-stone-800/35 px-6 py-16 dark:border-stone-700/60 md:py-24">
       <div className="mx-auto max-w-5xl">
         <div className="max-w-2xl space-y-6">
           <div className="flex items-center gap-3 text-lg italic text-[#8c2d2d] dark:text-rose-400">
             <span>Hey, I&apos;m</span>
-            <span className="h-[1px] w-14 bg-[#8c2d2d]/70 dark:bg-rose-400/70" />
+            <span className="h-[1px] w-14 bg-[#8c2d2d]/70 dark:bg-rose-400/70"/>
           </div>
 
-          <TextEffect
-            per="word"
-            preset="fade-in-blur"
-            as="h1"
-            className="text-5xl font-bold italic tracking-tight text-stone-900 dark:text-stone-100 sm:text-6xl"
-          >
+          <TextEffect per="word" preset="fade-in-blur" as="h1" className="text-5xl font-bold italic tracking-tight text-stone-900 dark:text-stone-100 sm:text-6xl">
             {PROFILE.name}
           </TextEffect>
 
@@ -33,28 +22,20 @@ export function HeroSection() {
               {PROFILE.tagline}
             </p>
             <div className="mt-2 flex items-center gap-2 font-mono text-xs text-stone-500 dark:text-stone-400">
-              <span>//</span>
-              <TextMorph
-                words={PROFILE.roles}
-                interval={2600}
-                morphDuration={550}
-              />
+              <span>{"//"}</span>
+              <TextMorph words={PROFILE.roles} interval={2600} morphDuration={550}/>
             </div>
           </div>
 
           <div className="pt-2">
             <Magnetic intensity={0.35} range={100}>
-              <a
-                href="#projects"
-                className="inline-flex items-center gap-2.5 border border-stone-900 bg-stone-900 px-5 py-2.5 text-sm font-medium text-[#f4efe6] shadow-[2px_2px_0px_#57534e] transition-colors hover:bg-stone-800 dark:border-stone-200 dark:bg-stone-100 dark:text-stone-900 dark:hover:bg-stone-200"
-              >
+              <a href="#projects" className="inline-flex items-center gap-2.5 border border-stone-900 bg-stone-900 px-5 py-2.5 text-sm font-medium text-[#f4efe6] shadow-[2px_2px_0px_#57534e] transition-colors hover:bg-stone-800 dark:border-stone-200 dark:bg-stone-100 dark:text-stone-900 dark:hover:bg-stone-200">
                 <span>View Projects</span>
-                <ArrowRight className="h-4 w-4" />
+                <ArrowRight className="h-4 w-4"/>
               </a>
             </Magnetic>
           </div>
         </div>
       </div>
-    </section>
-  );
+    </section>);
 }

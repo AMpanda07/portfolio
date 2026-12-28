@@ -1,21 +1,10 @@
 "use client";
-
 /* eslint-disable react/no-unknown-property */
 import { useRef, useMemo } from "react";
-import { Canvas, useFrame, ThreeElements } from "@react-three/fiber";
+import { Canvas, useFrame } from "@react-three/fiber";
 import * as THREE from "three";
-
 import { cn } from "@/lib/utils";
-
-/* eslint-disable @typescript-eslint/no-namespace */
-declare module "react" {
-    namespace JSX {
-        // eslint-disable-next-line @typescript-eslint/no-empty-object-type
-        interface IntrinsicElements extends ThreeElements { }
-    }
-}
 /* eslint-enable @typescript-eslint/no-namespace */
-
 // --- Shader Code ---
 const vertexShader = `
 varying vec2 vUv;
@@ -24,7 +13,6 @@ void main() {
   gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
 }
 `;
-
 const fragmentShader = `
 uniform float uTime;
 uniform vec2 uResolution;
@@ -128,37 +116,23 @@ void main() {
     gl_FragColor = vec4(color, 1.0);
 }
 `;
-
 const HERO_GEOMETRIC_FALLBACK_COLOR_1 = "#3B82F6";
 const HERO_GEOMETRIC_FALLBACK_COLOR_2 = "#F0F9FF";
 const HEX_COLOR_REGEX = /^#?[0-9a-fA-F]{6}$/;
-
-function sanitizeHexColor(value: string, fallback: string) {
+function sanitizeHexColor(value, fallback) {
     const trimmed = value.trim();
-    if (!HEX_COLOR_REGEX.test(trimmed)) return fallback;
+    if (!HEX_COLOR_REGEX.test(trimmed))
+        return fallback;
     return trimmed.startsWith("#") ? trimmed : `#${trimmed}`;
 }
-
-const GradientPlane = ({
-    color1,
-    color2,
-    speed = 1
-}: {
-    color1: string;
-    color2: string;
-    speed?: number
-}) => {
-    const meshRef = useRef<THREE.Mesh>(null);
-    const uniforms = useMemo(
-        () => ({
-            uTime: { value: 0 },
-            uResolution: { value: new THREE.Vector2(1000, 1000) },
-            uColor1: { value: new THREE.Color(HERO_GEOMETRIC_FALLBACK_COLOR_1) },
-            uColor2: { value: new THREE.Color(HERO_GEOMETRIC_FALLBACK_COLOR_2) },
-        }),
-        []
-    );
-
+const GradientPlane = ({ color1, color2, speed = 1 }) => {
+    const meshRef = useRef(null);
+    const uniforms = useMemo(() => ({
+        uTime: { value: 0 },
+        uResolution: { value: new THREE.Vector2(1000, 1000) },
+        uColor1: { value: new THREE.Color(HERO_GEOMETRIC_FALLBACK_COLOR_1) },
+        uColor2: { value: new THREE.Color(HERO_GEOMETRIC_FALLBACK_COLOR_2) },
+    }), []);
     useFrame((state) => {
         const { clock, size } = state;
         uniforms.uTime.value = clock.getElapsedTime() * speed;
@@ -166,60 +140,26 @@ const GradientPlane = ({
         uniforms.uColor1.value.set(sanitizeHexColor(color1, HERO_GEOMETRIC_FALLBACK_COLOR_1));
         uniforms.uColor2.value.set(sanitizeHexColor(color2, HERO_GEOMETRIC_FALLBACK_COLOR_2));
     });
-
-    return (
-        <mesh ref={meshRef} scale={[2, 2, 1]}>
-            <planeGeometry args={[2, 2]} />
-            <shaderMaterial
-                vertexShader={vertexShader}
-                fragmentShader={fragmentShader}
-                uniforms={uniforms}
-                transparent={true}
-                depthWrite={false}
-                depthTest={false}
-            />
-        </mesh>
-    );
+    return (<mesh ref={meshRef} scale={[2, 2, 1]}>
+            <planeGeometry args={[2, 2]}/>
+            <shaderMaterial vertexShader={vertexShader} fragmentShader={fragmentShader} uniforms={uniforms} transparent={true} depthWrite={false} depthTest={false}/>
+        </mesh>);
 };
-
-// --- Main Component ---
-
-interface HeroGeometricProps extends React.ComponentPropsWithoutRef<"div"> {
-    color1?: string;
-    color2?: string;
-    speed?: number;
-}
-
-export default function HeroGeometric({
-    color1 = "#3B82F6", // Default soft blue
-    color2 = "#F0F9FF", // Default pale blue
-    speed = 1,
-    className,
-    style,
-    ...props
-}: HeroGeometricProps) {
-    return (
-        <div
-            className={cn("relative w-full min-h-screen overflow-hidden bg-white", className)}
-            style={{
-                containerType: "size",
-                ...style
-            }}
-            {...props}
-        >
+export default function HeroGeometric({ color1 = "#3B82F6", // Default soft blue
+color2 = "#F0F9FF", // Default pale blue
+speed = 1, className, style, ...props }) {
+    return (<div className={cn("relative w-full min-h-screen overflow-hidden bg-white", className)} style={{
+            containerType: "size",
+            ...style
+        }} {...props}>
             {/* Background Shader */}
             <div aria-hidden="true" className="absolute top-0 left-0 w-full h-full z-0 pointer-events-none">
-                <Canvas
-                    camera={{ position: [0, 0, 1] }}
-                    dpr={[1, 1]}
-                    gl={{
-                        antialias: false,
-                        alpha: true,
-                    }}
-                >
-                    <GradientPlane color1={color1} color2={color2} speed={speed} />
+                <Canvas camera={{ position: [0, 0, 1] }} dpr={[1, 1]} gl={{
+            antialias: false,
+            alpha: true,
+        }}>
+                    <GradientPlane color1={color1} color2={color2} speed={speed}/>
                 </Canvas>
             </div>
-        </div>
-    );
+        </div>);
 }

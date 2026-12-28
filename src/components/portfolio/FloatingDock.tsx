@@ -16,37 +16,37 @@ export function FloatingDock() {
     {
       id: "home",
       label: "Home",
-      icon: <Home className="h-5 w-5 text-zinc-200" />,
+      icon: <Home className="h-5 w-5 text-zinc-900" />,
       onClick: () => scrollTo("top"),
     },
     {
       id: "projects",
-      label: "Projects",
-      icon: <FolderKanban className="h-5 w-5 text-zinc-200" />,
+      label: "Work",
+      icon: <FolderKanban className="h-5 w-5 text-zinc-900" />,
       onClick: () => scrollTo("projects"),
     },
     {
       id: "skills",
-      label: "Capabilities",
-      icon: <Layers className="h-5 w-5 text-zinc-200" />,
+      label: "Stack",
+      icon: <Layers className="h-5 w-5 text-zinc-900" />,
       onClick: () => scrollTo("skills"),
     },
     {
       id: "about",
-      label: "About",
-      icon: <User className="h-5 w-5 text-zinc-200" />,
+      label: "Notes",
+      icon: <User className="h-5 w-5 text-zinc-900" />,
       onClick: () => scrollTo("about"),
     },
     {
       id: "contact",
-      label: "Contact",
-      icon: <Mail className="h-5 w-5 text-zinc-200" />,
+      label: "Ping",
+      icon: <Mail className="h-5 w-5 text-zinc-900" />,
       onClick: () => scrollTo("contact"),
     },
     {
       id: "github",
       label: "GitHub",
-      icon: <Github className="h-5 w-5 text-amber-300" />,
+      icon: <Github className="h-5 w-5 text-rose-600" />,
       onClick: () => window.open(PROFILE.github, "_blank", "noopener,noreferrer"),
     },
   ];
@@ -56,12 +56,12 @@ export function FloatingDock() {
       <div className="pointer-events-auto">
         <MagneticDock
           items={items}
-          iconSize={42}
-          maxScale={1.35}
-          magneticDistance={110}
-          variant="glass"
+          iconSize={40}
+          maxScale={1.3}
+          magneticDistance={100}
+          variant="solid"
           position="bottom"
-          className="border-zinc-800/80 bg-zinc-900/75"
+          className="rounded-none border-2 border-zinc-900 bg-[#fbf9f4] shadow-[4px_4px_0px_#18181b]"
         />
       </div>
     </div>

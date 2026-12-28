@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "AMpanda07 — Full-Stack Engineer & UI Architect",
+  title: "AMpanda07 — Sketchbook & Portfolio",
   description:
-    "Portfolio of AMpanda07 — crafting high-craft web applications, interactive interfaces, and resilient full-stack systems.",
+    "Minimal, raw hand-drawn portfolio of AMpanda07 — full-stack engineering & tactile web interfaces.",
 };
 
 export default function RootLayout({
@@ -13,8 +13,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className="dark">
-      <body className="min-h-screen bg-zinc-950 font-sans text-zinc-50 antialiased selection:bg-amber-400/20 selection:text-amber-200">
+    <html lang="en">
+      <body className="bg-sketch-paper min-h-screen font-sans text-zinc-900 antialiased selection:bg-amber-300/60 selection:text-zinc-950">
         {children}
       </body>
     </html>

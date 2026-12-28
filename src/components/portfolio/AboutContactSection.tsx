@@ -3,8 +3,6 @@
 import { Mail, ArrowUpRight } from "lucide-react";
 import { AnnotatedText } from "@/components/ui/annotated-text";
 import { Magnetic } from "@/components/ui/magnetic";
-import { buttonVariants } from "@/components/ui/button";
-import { cn } from "@/lib/utils";
 import { Link001, Link002 } from "@/components/ui/skiper-ui/skiper40";
 import { PROFILE } from "@/data/portfolio";
 
@@ -13,108 +11,104 @@ export function AboutContactSection() {
     <>
       <section
         id="about"
-        className="border-b border-zinc-800/70 bg-zinc-950 py-24 md:py-28"
+        className="border-b-2 border-zinc-900 px-6 py-20 md:py-24"
       >
-        <div className="mx-auto grid max-w-6xl gap-12 px-6 md:grid-cols-12">
-          <div className="space-y-3 md:col-span-5">
-            <p className="font-mono text-xs uppercase tracking-[0.2em] text-amber-400">
-              03 / About
+        <div className="mx-auto grid max-w-5xl gap-10 md:grid-cols-12">
+          <div className="space-y-2 md:col-span-5">
+            <p className="font-mono text-xs uppercase tracking-[0.18em] text-zinc-600">
+              fig. 03 — margin notes
             </p>
-            <h2 className="text-3xl font-semibold tracking-tight text-zinc-50 sm:text-4xl">
-              Focused on{" "}
+            <h2 className="text-3xl font-bold tracking-tight text-zinc-900 sm:text-4xl">
+              Less gloss, more{" "}
               <AnnotatedText
                 variant="doubleUnderline"
-                color="text-amber-400"
+                color="text-rose-600"
                 delay={0.2}
               >
-                clean systems
-              </AnnotatedText>{" "}
-              and tactile UI.
+                signal
+              </AnnotatedText>
+              .
             </h2>
           </div>
 
-          <div className="space-y-6 text-base leading-relaxed text-zinc-300 md:col-span-7">
+          <div className="space-y-5 text-base leading-relaxed text-zinc-800 md:col-span-7">
             <p>
-              I build full-stack web applications that feel effortless to use.
-              From database schemas and API contracts to shader-backed hero
-              surfaces and spring-physics micro-interactions, I care deeply
-              about every layer of the stack.
+              I like software that feels like a well-used notebook—fast to
+              open, honest in structure, and built to last. From backend APIs
+              and databases to spring-physics interactions, I care about the
+              craft in every layer.
             </p>
-            <p className="text-zinc-400">
-              Recently I&apos;ve been exploring{" "}
+            <p className="text-zinc-700">
+              Lately I&apos;ve been experimenting with{" "}
               <AnnotatedText
                 variant="wavy"
-                color="text-amber-400/80"
+                color="text-blue-600"
                 delay={0.3}
               >
-                composable UI registries
+                composable registries
               </AnnotatedText>
-              , WebGL visual storytelling, and AI-assisted developer workflows.
+              , hand-drawn vector UI, and minimal developer tooling.
             </p>
           </div>
         </div>
       </section>
 
-      <footer id="contact" className="bg-zinc-950 pb-32 pt-24 md:pt-28">
-        <div className="mx-auto max-w-6xl px-6">
-          <div className="rounded-3xl border border-zinc-800/80 bg-zinc-900/40 p-8 sm:p-12 md:flex md:items-center md:justify-between">
-            <div className="max-w-xl space-y-4">
-              <p className="font-mono text-xs uppercase tracking-[0.2em] text-amber-400">
-                04 / Contact
+      <footer id="contact" className="px-6 pb-32 pt-20 md:pt-24">
+        <div className="mx-auto max-w-5xl">
+          <div className="border-2 border-zinc-900 bg-[#fbf9f4] p-8 shadow-[6px_6px_0px_#18181b] sm:p-10 md:flex md:items-center md:justify-between">
+            <div className="max-w-lg space-y-3">
+              <p className="font-mono text-xs uppercase tracking-[0.18em] text-zinc-600">
+                fig. 04 — say hello
               </p>
-              <h2 className="text-3xl font-semibold tracking-tight text-zinc-50 sm:text-4xl">
-                Let&apos;s build something{" "}
+              <h2 className="text-3xl font-bold tracking-tight text-zinc-900">
+                Got an idea to{" "}
                 <AnnotatedText
                   variant="underline"
-                  color="text-amber-400"
+                  color="text-rose-600"
                   delay={0.2}
                 >
-                  memorable
+                  sketch out
                 </AnnotatedText>
-                .
+                ?
               </h2>
-              <p className="text-sm leading-relaxed text-zinc-400 sm:text-base">
-                Have a product idea, engineering challenge, or collaboration in
-                mind? Reach out directly or explore my repositories on GitHub.
+              <p className="text-sm leading-relaxed text-zinc-700">
+                Drop an email or browse the code directly on GitHub.
               </p>
             </div>
 
-            <div className="mt-8 flex flex-wrap items-center gap-4 md:mt-0">
-              <Magnetic intensity={0.45} range={120}>
+            <div className="mt-7 flex flex-wrap items-center gap-5 md:mt-0">
+              <Magnetic intensity={0.4} range={110}>
                 <a
                   href={PROFILE.email}
-                  className={cn(
-                    buttonVariants({ size: "lg" }),
-                    "inline-flex h-12 items-center gap-2 rounded-full bg-zinc-50 px-6 text-sm font-semibold text-zinc-950 hover:bg-amber-300",
-                  )}
+                  className="inline-flex items-center gap-2 border-2 border-zinc-900 bg-amber-300 px-5 py-3 font-mono text-xs font-bold uppercase tracking-wider text-zinc-900 shadow-[4px_4px_0px_#18181b] transition-transform hover:bg-amber-200 active:translate-x-[2px] active:translate-y-[2px]"
                 >
                   <Mail className="h-4 w-4" />
-                  Say Hello
+                  Send Note
                   <ArrowUpRight className="h-4 w-4" />
                 </a>
               </Magnetic>
 
               <Link001
                 href={PROFILE.github}
-                className="text-sm font-medium text-zinc-200 hover:text-amber-300"
+                className="font-mono text-xs font-semibold text-zinc-900"
               >
                 GitHub
               </Link001>
               <Link002
                 href="#top"
-                className="text-sm font-medium text-zinc-400 hover:text-zinc-100"
+                className="font-mono text-xs font-semibold text-zinc-600 hover:text-zinc-900"
               >
-                Back to Top
+                Top
               </Link002>
             </div>
           </div>
 
-          <div className="mt-10 flex flex-col items-center justify-between gap-4 border-t border-zinc-900 pt-8 text-xs text-zinc-500 sm:flex-row">
+          <div className="mt-8 flex flex-col items-center justify-between gap-3 border-t border-dashed border-zinc-400 pt-6 font-mono text-xs text-zinc-600 sm:flex-row">
             <span>
-              © {new Date().getFullYear()} {PROFILE.handle}. Built with Next.js,
-              Componentry, Skiper UI &amp; Motion Primitives.
+              {PROFILE.handle} — built with Componentry, Skiper UI &amp; Motion
+              Primitives
             </span>
-            <span className="font-mono">{PROFILE.location}</span>
+            <span>{PROFILE.location}</span>
           </div>
         </div>
       </footer>

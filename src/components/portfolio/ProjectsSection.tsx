@@ -9,8 +9,6 @@ import {
   CarouselIndicator,
 } from "@/components/ui/carousel";
 import { Magnetic } from "@/components/ui/magnetic";
-import { buttonVariants } from "@/components/ui/button";
-import { cn } from "@/lib/utils";
 import { AnnotatedText } from "@/components/ui/annotated-text";
 import { Link001 } from "@/components/ui/skiper-ui/skiper40";
 import { PROJECTS } from "@/data/portfolio";
@@ -19,19 +17,19 @@ export function ProjectsSection() {
   return (
     <section
       id="projects"
-      className="relative border-b border-zinc-800/70 bg-zinc-950 py-24 md:py-32"
+      className="border-b-2 border-zinc-900 px-6 py-20 md:py-24"
     >
-      <div className="mx-auto max-w-6xl px-6">
-        <div className="mb-14 flex flex-col justify-between gap-6 md:flex-row md:items-end">
-          <div className="space-y-3">
-            <p className="font-mono text-xs uppercase tracking-[0.2em] text-amber-400">
-              01 / Selected Work
+      <div className="mx-auto max-w-5xl">
+        <div className="mb-12 flex flex-col justify-between gap-4 md:flex-row md:items-end">
+          <div className="space-y-2">
+            <p className="font-mono text-xs uppercase tracking-[0.18em] text-zinc-600">
+              fig. 01 — selected builds
             </p>
-            <h2 className="text-3xl font-semibold tracking-tight text-zinc-50 sm:text-4xl">
-              Featured{" "}
+            <h2 className="text-3xl font-bold tracking-tight text-zinc-900 sm:text-4xl">
+              Sketchbook{" "}
               <AnnotatedText
                 variant="underline"
-                color="text-amber-400"
+                color="text-rose-600"
                 delay={0.2}
               >
                 Projects
@@ -39,60 +37,54 @@ export function ProjectsSection() {
             </h2>
           </div>
 
-          <p className="max-w-md text-sm leading-relaxed text-zinc-400">
-            Swipe or use the magnetic carousel controls to browse recent builds
-            across design engineering, full-stack platforms, and applied ML.
+          <p className="max-w-sm font-mono text-xs leading-relaxed text-zinc-600">
+            Drag cards or use the arrows below to flip through recent work.
           </p>
         </div>
 
         {/* Motion Primitives Carousel */}
-        <div className="relative pb-12">
+        <div className="relative pb-14">
           <Carousel>
-            <CarouselContent className="-ml-4">
-              {PROJECTS.map((project) => (
+            <CarouselContent className="-ml-5">
+              {PROJECTS.map((project, idx) => (
                 <CarouselItem
                   key={project.id}
-                  className="basis-full pl-4 md:basis-1/2"
+                  className="basis-full pl-5 md:basis-1/2"
                 >
-                  <article className="group relative flex h-full flex-col justify-between overflow-hidden rounded-2xl border border-zinc-800/80 bg-zinc-900/50 p-7 transition-colors hover:border-zinc-700">
-                    <div
-                      aria-hidden="true"
-                      className={`pointer-events-none absolute inset-0 bg-gradient-to-br ${project.accent} opacity-60 transition-opacity duration-300 group-hover:opacity-100`}
-                    />
-
-                    <div className="relative z-10 space-y-5">
-                      <div className="flex items-center justify-between text-xs font-mono text-zinc-400">
-                        <span className="rounded-full border border-zinc-800 bg-zinc-950/70 px-3 py-1 text-zinc-300">
-                          {project.category}
+                  <article className="flex h-full flex-col justify-between border-2 border-zinc-900 bg-[#fbf9f4] p-6 shadow-[5px_5px_0px_#18181b] transition-transform hover:-translate-y-0.5">
+                    <div className="space-y-4">
+                      <div className="flex items-center justify-between border-b border-dashed border-zinc-400 pb-3 font-mono text-xs text-zinc-600">
+                        <span className="border border-zinc-900 bg-amber-200 px-2 py-0.5 font-semibold text-zinc-900">
+                          #{String(idx + 1).padStart(2, "0")} · {project.category}
                         </span>
                         <span>{project.year}</span>
                       </div>
 
                       <div>
-                        <h3 className="text-xl font-semibold tracking-tight text-zinc-50 sm:text-2xl">
+                        <h3 className="text-xl font-bold tracking-tight text-zinc-900">
                           {project.title}
                         </h3>
-                        <p className="mt-2.5 text-sm leading-relaxed text-zinc-300">
+                        <p className="mt-2 text-sm leading-relaxed text-zinc-700">
                           {project.summary}
                         </p>
                       </div>
 
-                      <ul className="space-y-1.5 border-t border-zinc-800/80 pt-4 text-xs text-zinc-400">
+                      <ul className="space-y-1.5 border-t border-dashed border-zinc-300 pt-3 font-mono text-xs text-zinc-700">
                         {project.highlights.map((item) => (
                           <li key={item} className="flex items-start gap-2">
-                            <span className="mt-1.5 h-1 w-1 shrink-0 rounded-full bg-amber-400" />
+                            <span className="text-rose-600">-&gt;</span>
                             <span>{item}</span>
                           </li>
                         ))}
                       </ul>
                     </div>
 
-                    <div className="relative z-10 mt-7 flex flex-wrap items-center justify-between gap-4 border-t border-zinc-800/80 pt-5">
+                    <div className="mt-6 flex flex-wrap items-center justify-between gap-4 border-t-2 border-zinc-900 pt-4">
                       <div className="flex flex-wrap gap-1.5">
                         {project.stack.map((tech) => (
                           <span
                             key={tech}
-                            className="rounded-md bg-zinc-950/80 px-2 py-1 font-mono text-[11px] text-zinc-300 ring-1 ring-zinc-800"
+                            className="border border-zinc-400 bg-[#f6f3eb] px-2 py-0.5 font-mono text-[11px] text-zinc-800"
                           >
                             {tech}
                           </span>
@@ -105,10 +97,7 @@ export function ProjectsSection() {
                             href={project.repoUrl}
                             target="_blank"
                             rel="noreferrer"
-                            className={cn(
-                              buttonVariants({ variant: "outline", size: "sm" }),
-                              "inline-flex items-center gap-1.5 rounded-full border-zinc-700 bg-zinc-950/80 text-xs text-zinc-100 hover:border-amber-400/60 hover:text-amber-300",
-                            )}
+                            className="inline-flex items-center gap-1.5 border-2 border-zinc-900 bg-zinc-900 px-3 py-1.5 font-mono text-xs font-semibold text-[#f6f3eb] shadow-[2px_2px_0px_#d97706] hover:bg-zinc-800"
                           >
                             <FolderGit2 className="h-3.5 w-3.5" />
                             Source
@@ -119,7 +108,7 @@ export function ProjectsSection() {
                         {project.liveUrl && (
                           <Link001
                             href={project.liveUrl}
-                            className="text-xs font-medium text-amber-300"
+                            className="font-mono text-xs font-semibold text-zinc-900"
                           >
                             Live
                           </Link001>
@@ -133,12 +122,12 @@ export function ProjectsSection() {
 
             <CarouselNavigation
               alwaysShow
-              className="left-auto right-0 top-auto -bottom-12 w-auto justify-end gap-2 px-0 translate-y-0"
-              classNameButton="border border-zinc-800 bg-zinc-900 text-zinc-100 hover:border-amber-400/60 hover:bg-zinc-800 dark:bg-zinc-900"
+              className="left-auto right-0 top-auto -bottom-12 w-auto translate-y-0 justify-end gap-2 px-0"
+              classNameButton="rounded-none border-2 border-zinc-900 bg-[#fbf9f4] text-zinc-900 shadow-[2px_2px_0px_#18181b] hover:bg-amber-200 dark:bg-[#fbf9f4]"
             />
             <CarouselIndicator
-              className="bottom-[-40px] justify-start"
-              classNameButton="bg-zinc-700 dark:bg-zinc-700 data-[active]:bg-amber-400"
+              className="bottom-[-38px] justify-start"
+              classNameButton="h-2.5 w-2.5 rounded-none border border-zinc-900 bg-[#fbf9f4] dark:bg-[#fbf9f4]"
             />
           </Carousel>
         </div>

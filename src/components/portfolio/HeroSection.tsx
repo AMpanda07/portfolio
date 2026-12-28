@@ -1,13 +1,10 @@
 "use client";
 
-import { ArrowDownRight, ArrowUpRight, Sparkles } from "lucide-react";
-import HeroGeometric from "@/components/ui/hero-geometric";
+import { ArrowDownRight, ArrowUpRight } from "lucide-react";
 import { AnnotatedText } from "@/components/ui/annotated-text";
 import { TextMorph } from "@/components/ui/text-morph";
 import { TextEffect } from "@/components/ui/text-effect";
 import { Magnetic } from "@/components/ui/magnetic";
-import { Button, buttonVariants } from "@/components/ui/button";
-import { cn } from "@/lib/utils";
 import { Link002 } from "@/components/ui/skiper-ui/skiper40";
 import { PROFILE } from "@/data/portfolio";
 
@@ -15,100 +12,83 @@ export function HeroSection() {
   return (
     <section
       id="top"
-      className="relative flex min-h-[calc(100vh-4rem)] w-full items-center overflow-hidden border-b border-zinc-800/70 bg-zinc-950"
+      className="relative border-b-2 border-zinc-900 px-6 py-20 md:py-28"
     >
-      {/* WebGL Dithered Shader Backdrop from @componentry/hero-geometric */}
-      <div className="pointer-events-none absolute inset-0 opacity-55">
-        <HeroGeometric
-          color1="#1e293b"
-          color2="#09090b"
-          speed={0.65}
-          className="min-h-full bg-zinc-950"
-        />
-      </div>
+      <div className="mx-auto max-w-5xl">
+        {/* Raw margin note */}
+        <div className="mb-8 flex flex-wrap items-center justify-between gap-4 border-b border-dashed border-zinc-400 pb-4 font-mono text-xs text-zinc-600">
+          <span>{`// ${PROFILE.name} (${PROFILE.handle}) — sketchbook & index`}</span>
+          <span className="inline-flex items-center gap-2 border border-zinc-900 bg-[#fbf9f4] px-2.5 py-1 text-zinc-900 shadow-[2px_2px_0px_#18181b]">
+            <span className="h-2 w-2 rounded-full bg-emerald-600" />
+            {PROFILE.availability}
+          </span>
+        </div>
 
-      {/* Subtle radial & bottom vignette for high-contrast editorial legibility */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_top_left,rgba(251,191,36,0.08),transparent_48%),linear-gradient(to_bottom,rgba(9,9,11,0.25),rgba(9,9,11,0.92))]"
-      />
-
-      <div className="relative z-10 mx-auto w-full max-w-6xl px-6 py-24 md:py-32">
         <div className="max-w-3xl space-y-8">
-          {/* Availability Pill */}
-          <div className="inline-flex items-center gap-2 rounded-full border border-zinc-800 bg-zinc-900/80 px-3.5 py-1.5 text-xs font-medium text-zinc-300 backdrop-blur-sm">
-            <span className="relative flex h-2 w-2">
-              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
-              <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-400" />
-            </span>
-            <span>{PROFILE.availability}</span>
-          </div>
+          <TextEffect
+            per="word"
+            preset="slide"
+            as="p"
+            className="font-mono text-xs uppercase tracking-[0.18em] text-zinc-600"
+          >
+            fig. 00 — hand-coded software, zero bloat
+          </TextEffect>
 
-          {/* Animated Hero Headline */}
-          <div className="space-y-4">
-            <TextEffect
-              per="word"
-              preset="fade-in-blur"
-              as="p"
-              className="font-mono text-xs uppercase tracking-[0.22em] text-amber-300/90"
+          <h1 className="text-4xl font-bold tracking-tight text-zinc-900 sm:text-6xl lg:leading-[1.08]">
+            I sketch &amp; ship{" "}
+            <AnnotatedText
+              variant="underline"
+              color="text-rose-600"
+              delay={0.25}
+              duration={0.7}
             >
-              {`${PROFILE.name} (${PROFILE.handle}) — Portfolio 2026`}
-            </TextEffect>
-
-            <h1 className="text-4xl font-semibold tracking-tight text-zinc-50 sm:text-6xl lg:text-7xl lg:leading-[1.06]">
-              Designing &amp; engineering{" "}
-              <AnnotatedText
-                variant="underline"
-                color="text-amber-400"
-                delay={0.35}
-                duration={0.75}
-              >
-                expressive
-              </AnnotatedText>{" "}
-              software for the{" "}
-              <AnnotatedText
-                variant="highlight"
-                color="text-amber-400/25"
-                delay={0.65}
-                duration={0.65}
-              >
-                modern web
-              </AnnotatedText>
-              .
-            </h1>
-          </div>
+              honest
+            </AnnotatedText>{" "}
+            software with{" "}
+            <AnnotatedText
+              variant="highlight"
+              color="text-amber-300/70"
+              delay={0.55}
+              duration={0.65}
+            >
+              tactile
+            </AnnotatedText>{" "}
+            edges.
+          </h1>
 
           {/* Morphing Role Line */}
-          <div className="flex flex-wrap items-center gap-2.5 text-lg text-zinc-300 sm:text-xl">
-            <Sparkles className="h-4 w-4 text-amber-400" />
-            <span className="text-zinc-400">Currently building as a</span>
-            <span className="inline-flex min-w-[210px] items-center font-mono text-base font-medium text-zinc-100 sm:text-lg">
+          <div className="flex flex-wrap items-center gap-2 font-mono text-sm text-zinc-700 sm:text-base">
+            <span>role :=</span>
+            <span className="inline-flex min-w-[205px] items-center border-b-2 border-dashed border-zinc-900 pb-0.5 font-semibold text-zinc-950">
               <TextMorph
                 words={PROFILE.roles}
                 interval={2600}
-                morphDuration={620}
-                className="text-amber-300"
+                morphDuration={580}
               />
             </span>
           </div>
 
-          <p className="max-w-2xl text-base leading-relaxed text-zinc-400 sm:text-lg">
-            I craft fast, resilient full-stack products and tactile interfaces—blending
-            clean system architecture with GPU-accelerated motion and thoughtful
-            typography.
+          <p className="max-w-xl text-base leading-relaxed text-zinc-700 sm:text-lg">
+            No sterile templates. I build fast full-stack web apps, sharp UI
+            systems, and raw interactive experiments that feel{" "}
+            <AnnotatedText
+              variant="wavy"
+              color="text-blue-600"
+              delay={0.75}
+            >
+              alive
+            </AnnotatedText>{" "}
+            under your cursor.
           </p>
 
-          {/* Magnetic CTA Buttons (motion-primitives) + Animated Underline Link (skiper-ui) */}
+          {/* Magnetic Buttons with hard ink shadows + skiper-ui underline link */}
           <div className="flex flex-wrap items-center gap-5 pt-2">
-            <Magnetic intensity={0.45} range={120}>
+            <Magnetic intensity={0.4} range={110}>
               <a
                 href="#projects"
-                className={cn(
-                  buttonVariants({ size: "lg" }),
-                  "inline-flex h-12 items-center gap-2 rounded-full bg-zinc-50 px-6 text-sm font-semibold text-zinc-950 transition-colors hover:bg-amber-300",
-                )}
+                className="inline-flex items-center gap-2 border-2 border-zinc-900 bg-zinc-900 px-5 py-3 font-mono text-xs font-semibold uppercase tracking-wider text-[#f6f3eb] shadow-[4px_4px_0px_#d97706] transition-transform active:translate-x-[2px] active:translate-y-[2px]"
               >
-                Explore Selected Work
+                See Selected Work
                 <ArrowDownRight className="h-4 w-4" />
               </a>
             </Magnetic>
@@ -116,24 +96,44 @@ export function HeroSection() {
             <Magnetic intensity={0.35} range={100}>
               <a
                 href="#contact"
-                className={cn(
-                  buttonVariants({ variant: "outline", size: "lg" }),
-                  "inline-flex h-12 items-center gap-2 rounded-full border-zinc-700/80 bg-zinc-900/60 px-6 text-sm font-medium text-zinc-100 backdrop-blur-sm hover:border-amber-400/60 hover:bg-zinc-900 hover:text-amber-200",
-                )}
+                className="inline-flex items-center gap-2 border-2 border-zinc-900 bg-[#fbf9f4] px-5 py-3 font-mono text-xs font-semibold uppercase tracking-wider text-zinc-900 shadow-[4px_4px_0px_#18181b] transition-colors hover:bg-amber-200 active:translate-x-[2px] active:translate-y-[2px]"
               >
-                Start a Conversation
+                Ping Me
                 <ArrowUpRight className="h-4 w-4" />
               </a>
             </Magnetic>
 
             <Link002
               href={PROFILE.github}
-              className="ml-1 text-sm font-medium text-zinc-300 hover:text-amber-300"
+              className="font-mono text-xs font-semibold text-zinc-800 hover:text-zinc-950"
             >
               github.com/{PROFILE.handle}
             </Link002>
           </div>
         </div>
+
+        {/* Hand-drawn margin doodle */}
+        <svg
+          aria-hidden="true"
+          viewBox="0 0 180 48"
+          fill="none"
+          className="mt-12 h-10 w-44 text-zinc-500"
+        >
+          <path
+            d="M4 26 C 36 10, 68 38, 102 20 C 128 6, 152 28, 172 18"
+            stroke="currentColor"
+            strokeWidth="1.6"
+            strokeLinecap="round"
+            strokeDasharray="4 4"
+          />
+          <path
+            d="M164 13 L 174 18 L 166 26"
+            stroke="currentColor"
+            strokeWidth="1.6"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+        </svg>
       </div>
     </section>
   );

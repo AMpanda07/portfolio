@@ -7,7 +7,7 @@ import { FloatingDock } from "@/components/portfolio/FloatingDock";
 
 export default function Home() {
   return (
-    <div className="relative min-h-screen bg-zinc-950 text-zinc-50">
+    <div className="relative min-h-screen text-zinc-900">
       <Navbar />
       <main>
         <HeroSection />

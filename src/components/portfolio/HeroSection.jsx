@@ -8,77 +8,14 @@ import { AnnotatedText } from "@/components/ui/annotated-text";
 import { Link001 } from "@/components/ui/skiper-ui/skiper40";
 import { PROFILE } from "@/data/portfolio";
 
-function SmallSketchMascot() {
-  return (
-    <div
-      aria-hidden="true"
-      className="flex flex-col items-center gap-1.5 select-none"
-    >
-      <svg
-        viewBox="0 0 96 96"
-        fill="none"
-        className="h-20 w-20 text-stone-800 dark:text-stone-200 sm:h-24 sm:w-24"
-      >
-        <rect
-          x="8"
-          y="8"
-          width="80"
-          height="80"
-          rx="10"
-          stroke="currentColor"
-          strokeWidth="1.2"
-          strokeDasharray="4 3"
-          opacity="0.45"
-        />
-        <path
-          d="M30 46 C30 30, 66 30, 66 46 C66 60, 58 67, 48 67 C38 67, 30 60, 30 46 Z"
-          stroke="currentColor"
-          strokeWidth="1.6"
-          fill="#f8f4ec"
-          className="dark:fill-stone-900"
-        />
-        <path
-          d="M28 45 C29 31, 41 24, 52 25 C61 26, 68 33, 68 45 C64 38, 59 36, 55 41 C52 35, 45 35, 41 41 C37 36, 32 38, 28 45 Z"
-          fill="currentColor"
-        />
-        <path
-          d="M27 46 C27 25, 69 25, 69 46"
-          stroke="#9f2d2d"
-          strokeWidth="2"
-          strokeLinecap="round"
-        />
-        <rect x="24" y="42" width="6" height="13" rx="2.5" fill="#9f2d2d" />
-        <rect x="66" y="42" width="6" height="13" rx="2.5" fill="#9f2d2d" />
-        <circle cx="41" cy="50" r="1.8" fill="currentColor" />
-        <circle cx="55" cy="50" r="1.8" fill="currentColor" />
-        <path
-          d="M45 57 Q48 60 51 57"
-          stroke="currentColor"
-          strokeWidth="1.4"
-          strokeLinecap="round"
-        />
-        <path
-          d="M36 68 Q48 75 60 68"
-          stroke="currentColor"
-          strokeWidth="1.5"
-          strokeLinecap="round"
-        />
-      </svg>
-      <span className="font-mono text-[10px] italic text-stone-500 dark:text-stone-400">
-        fig. 00 — sketch
-      </span>
-    </div>
-  );
-}
-
 export function HeroSection() {
   return (
     <section
       id="top"
       className="border-b border-stone-800/35 px-4 py-14 dark:border-stone-700/60 sm:px-6 md:py-20"
     >
-      <div className="mx-auto grid max-w-5xl items-end gap-10 md:grid-cols-12">
-        <div className="space-y-6 md:col-span-9">
+      <div className="mx-auto max-w-5xl">
+        <div className="max-w-3xl space-y-6">
           <div className="flex items-center gap-3 text-base italic text-[#8c2d2d] dark:text-rose-400 sm:text-lg">
             <span>Hey, I&apos;m</span>
             <span className="h-[1px] w-14 bg-[#8c2d2d]/70 dark:bg-rose-400/70" />
@@ -147,10 +84,6 @@ export function HeroSection() {
               </Link001>
             </div>
           </div>
-        </div>
-
-        <div className="flex justify-start md:col-span-3 md:justify-end">
-          <SmallSketchMascot />
         </div>
       </div>
     </section>

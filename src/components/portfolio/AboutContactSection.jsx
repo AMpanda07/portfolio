@@ -13,8 +13,8 @@ export function AboutContactSection() {
         id="about"
         className="border-b border-stone-800/25 px-4 py-14 dark:border-stone-700/60 sm:px-6 md:py-20"
       >
-        <div className="mx-auto grid max-w-5xl items-center gap-10 md:grid-cols-12">
-          <div className="space-y-5 md:col-span-9">
+        <div className="mx-auto max-w-5xl">
+          <div className="max-w-3xl space-y-5">
             <h2 className="text-3xl font-semibold italic tracking-tight text-stone-900 dark:text-stone-100">
               <AnnotatedText
                 variant="underline"
@@ -51,22 +51,6 @@ export function AboutContactSection() {
               <Link001 href={PROFILE.repoUrl} className="min-h-[44px]">
                 GitHub Repo
               </Link001>
-            </div>
-          </div>
-
-          <div className="flex justify-start md:col-span-3 md:justify-end">
-            <div className="-rotate-6 select-none text-center">
-              <p className="text-lg font-semibold italic leading-tight text-stone-800 dark:text-stone-200">
-                Dream Big
-                <br />
-                <AnnotatedText
-                  variant="underline"
-                  color="text-[#9f2d2d]"
-                  delay={0.35}
-                >
-                  Code Harder
-                </AnnotatedText>
-              </p>
             </div>
           </div>
         </div>

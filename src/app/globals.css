@@ -25,28 +25,65 @@
 }
 
 .bg-paper-texture {
-  background-color: #f4efe6;
+  position: relative;
+  background-color: #f0eadf;
+}
+
+.bg-paper-texture::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  pointer-events: none;
+  background-color: #f2ece1;
   background-image:
-    radial-gradient(rgba(120, 113, 108, 0.09) 1px, transparent 0),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.35), rgba(231, 224, 211, 0.35));
-  background-size: 24px 24px, 100% 100%;
+    radial-gradient(ellipse at center, transparent 48%, rgba(92, 82, 68, 0.14) 100%),
+    url("/images/paper-texture.jpg");
+  background-size: 100% 100%, cover;
+  background-position: center, center;
+  background-repeat: no-repeat, no-repeat;
+  filter: contrast(1.1) brightness(0.99) saturate(1.04);
+  transition: filter 350ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 350ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.bg-paper-texture::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0.08;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.88' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
 html.dark .bg-paper-texture {
   background-color: #141311;
-  background-image:
-    radial-gradient(rgba(214, 211, 209, 0.06) 1px, transparent 0),
-    linear-gradient(to bottom, rgba(28, 25, 23, 0.4), rgba(17, 16, 14, 0.6));
-  background-size: 24px 24px, 100% 100%;
 }
 
-/* Smooth rounded paper-and-ink card with gentle blur & hover lift */
+html.dark .bg-paper-texture::before {
+  background-color: #141311;
+  background-image:
+    radial-gradient(ellipse at center, transparent 40%, rgba(0, 0, 0, 0.45) 100%),
+    url("/images/paper-texture.jpg");
+  filter: invert(0.94) brightness(0.26) contrast(1.55) sepia(0.18);
+}
+
+html.dark .bg-paper-texture::after {
+  opacity: 0.09;
+  mix-blend-mode: screen;
+}
+
+/* Smooth rounded paper-and-ink card letting crumpled texture show through */
 .sketch-card {
   border-radius: 0.875rem;
-  border: 1px solid rgba(41, 37, 36, 0.24);
-  background-color: rgba(248, 244, 236, 0.78);
-  backdrop-filter: blur(4px);
-  box-shadow: 0 1px 2px rgba(28, 25, 23, 0.04);
+  border: 1px solid rgba(41, 37, 36, 0.22);
+  background-color: rgba(251, 248, 242, 0.56);
+  backdrop-filter: blur(2.5px);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.65),
+    0 2px 6px rgba(28, 25, 23, 0.05);
   transition:
     transform 300ms cubic-bezier(0.22, 1, 0.36, 1),
     border-color 300ms cubic-bezier(0.22, 1, 0.36, 1),
@@ -56,25 +93,29 @@ html.dark .bg-paper-texture {
 
 .sketch-card:hover {
   transform: translateY(-2px);
-  border-color: rgba(159, 45, 45, 0.42);
-  background-color: rgba(252, 250, 245, 0.92);
+  border-color: rgba(159, 45, 45, 0.44);
+  background-color: rgba(253, 251, 247, 0.78);
   box-shadow:
-    0 12px 28px -12px rgba(28, 25, 23, 0.14),
-    0 2px 6px rgba(159, 45, 45, 0.05);
+    inset 0 1px 0 rgba(255, 255, 255, 0.85),
+    0 14px 30px -14px rgba(28, 25, 23, 0.18),
+    0 2px 6px rgba(159, 45, 45, 0.06);
 }
 
 html.dark .sketch-card {
-  border-color: rgba(168, 162, 158, 0.24);
-  background-color: rgba(28, 25, 23, 0.62);
-  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.28);
+  border-color: rgba(168, 162, 158, 0.22);
+  background-color: rgba(26, 24, 21, 0.56);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.05),
+    0 2px 8px rgba(0, 0, 0, 0.3);
 }
 
 html.dark .sketch-card:hover {
-  border-color: rgba(244, 63, 94, 0.38);
-  background-color: rgba(34, 30, 27, 0.82);
+  border-color: rgba(244, 63, 94, 0.4);
+  background-color: rgba(34, 30, 27, 0.76);
   box-shadow:
-    0 14px 32px -14px rgba(0, 0, 0, 0.55),
-    0 2px 10px rgba(244, 63, 94, 0.08);
+    inset 0 1px 0 rgba(255, 255, 255, 0.08),
+    0 16px 34px -14px rgba(0, 0, 0, 0.62),
+    0 2px 10px rgba(244, 63, 94, 0.09);
 }
 
 /* Smooth hover pill */

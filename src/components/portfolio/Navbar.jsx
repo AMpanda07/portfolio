@@ -31,7 +31,7 @@ export function Navbar() {
   };
 
   return (
-    <header className="sticky top-0 z-40 border-b border-stone-800/18 bg-[#f4efe6]/62 backdrop-blur-md transition-colors duration-300 dark:border-stone-700/50 dark:bg-[#141311]/68">
+    <header className="sticky top-0 z-40 border-b border-stone-800/18 bg-[#f4efe6]/62 backdrop-blur-md transition-colors duration-300 dark:border-amber-200/15 dark:bg-[#141218]/72">
       <div className="mx-auto flex h-16 max-w-5xl items-center justify-between px-4 sm:px-6">
         <a
           href="#top"

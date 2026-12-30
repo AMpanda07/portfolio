@@ -28,7 +28,7 @@ export function HeroSection() {
             per="word"
             preset="fade-in-blur"
             as="h1"
-            className="text-4xl font-bold italic tracking-tight text-stone-900 dark:text-[#fbf3e4] sm:text-6xl"
+            className="text-4xl font-bold italic tracking-tight text-stone-900 dark:text-stone-100 sm:text-6xl"
           >
             {PROFILE.name}
           </TextEffect>
@@ -48,7 +48,7 @@ export function HeroSection() {
               <p className="max-w-xl text-sm leading-relaxed text-stone-700 dark:text-stone-300 sm:text-base">
                 {PROFILE.intro}
               </p>
-              <div className="mt-2 flex items-center gap-2 font-mono text-xs text-stone-500 dark:text-amber-300/90">
+              <div className="mt-2 flex items-center gap-2 font-mono text-xs text-stone-500 dark:text-stone-400">
                 <span>{"//"}</span>
                 <TextMorph
                   words={PROFILE.roles}
@@ -64,7 +64,7 @@ export function HeroSection() {
               <Magnetic intensity={0.3} range={100}>
                 <a
                   href="#projects"
-                  className="smooth-btn inline-flex min-h-[44px] items-center gap-2.5 rounded-xl border border-stone-900 bg-stone-900 px-5 py-2.5 text-sm font-medium text-[#f4efe6] shadow-sm hover:bg-stone-800 dark:border-rose-400/70 dark:bg-gradient-to-r dark:from-rose-500 dark:to-amber-400 dark:font-semibold dark:text-[#141218] dark:hover:brightness-110"
+                  className="smooth-btn inline-flex min-h-[44px] items-center gap-2.5 rounded-xl border border-stone-900 bg-stone-900 px-5 py-2.5 text-sm font-medium text-[#f4efe6] shadow-sm hover:bg-stone-800 dark:border-stone-200 dark:bg-stone-100 dark:text-stone-900 dark:hover:bg-stone-200"
                 >
                   <span>View Projects</span>
                   <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />

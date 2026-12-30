@@ -96,8 +96,8 @@ export function ProjectsSection() {
                       </p>
                     </div>
 
-                    <div className="flex items-start gap-2 rounded-lg border border-dashed border-stone-400/60 bg-[#f4efe6]/75 px-3 py-2 font-mono text-[11px] text-stone-700 backdrop-blur-[2px] dark:border-teal-400/30 dark:bg-[#192124]/65 dark:text-teal-200">
-                      <Layers className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#8c2d2d] dark:text-teal-300" />
+                    <div className="flex items-start gap-2 rounded-lg border border-dashed border-stone-400/60 bg-[#f4efe6]/75 px-3 py-2 font-mono text-[11px] text-stone-700 backdrop-blur-[2px] dark:border-stone-700 dark:bg-stone-950/50 dark:text-stone-300">
+                      <Layers className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#8c2d2d] dark:text-rose-400" />
                       <span>{project.architecture}</span>
                     </div>
 

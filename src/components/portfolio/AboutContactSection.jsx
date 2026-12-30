@@ -98,7 +98,7 @@ export function AboutContactSection() {
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label="GitHub"
-                    className="smooth-btn inline-flex h-11 w-11 items-center justify-center rounded-xl border border-stone-800/35 bg-[#f8f4ec]/90 text-stone-900 backdrop-blur-sm hover:border-[#9f2d2d]/55 hover:text-[#8c2d2d] dark:border-amber-200/25 dark:bg-[#221d26]/85 dark:text-amber-100 dark:hover:border-amber-300/60 dark:hover:text-amber-300"
+                    className="smooth-btn inline-flex h-11 w-11 items-center justify-center rounded-xl border border-stone-800/35 bg-[#f8f4ec]/90 text-stone-900 backdrop-blur-sm hover:border-[#9f2d2d]/55 hover:text-[#8c2d2d] dark:border-stone-600/70 dark:bg-stone-900/80 dark:text-stone-100 dark:hover:border-rose-400/55 dark:hover:text-rose-400"
                   >
                     <Github className="h-4 w-4" />
                   </a>
@@ -110,7 +110,7 @@ export function AboutContactSection() {
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label="LinkedIn"
-                    className="smooth-btn inline-flex h-11 w-11 items-center justify-center rounded-xl border border-stone-800/35 bg-[#f8f4ec]/90 text-stone-900 backdrop-blur-sm hover:border-[#9f2d2d]/55 hover:text-[#8c2d2d] dark:border-amber-200/25 dark:bg-[#221d26]/85 dark:text-amber-100 dark:hover:border-amber-300/60 dark:hover:text-amber-300"
+                    className="smooth-btn inline-flex h-11 w-11 items-center justify-center rounded-xl border border-stone-800/35 bg-[#f8f4ec]/90 text-stone-900 backdrop-blur-sm hover:border-[#9f2d2d]/55 hover:text-[#8c2d2d] dark:border-stone-600/70 dark:bg-stone-900/80 dark:text-stone-100 dark:hover:border-rose-400/55 dark:hover:text-rose-400"
                   >
                     <Linkedin className="h-4 w-4" />
                   </a>
@@ -122,7 +122,7 @@ export function AboutContactSection() {
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label="Instagram"
-                    className="smooth-btn inline-flex h-11 w-11 items-center justify-center rounded-xl border border-stone-800/35 bg-[#f8f4ec]/90 text-stone-900 backdrop-blur-sm hover:border-[#9f2d2d]/55 hover:text-[#8c2d2d] dark:border-amber-200/25 dark:bg-[#221d26]/85 dark:text-amber-100 dark:hover:border-amber-300/60 dark:hover:text-amber-300"
+                    className="smooth-btn inline-flex h-11 w-11 items-center justify-center rounded-xl border border-stone-800/35 bg-[#f8f4ec]/90 text-stone-900 backdrop-blur-sm hover:border-[#9f2d2d]/55 hover:text-[#8c2d2d] dark:border-stone-600/70 dark:bg-stone-900/80 dark:text-stone-100 dark:hover:border-rose-400/55 dark:hover:text-rose-400"
                   >
                     <Instagram className="h-4 w-4" />
                   </a>
@@ -134,7 +134,7 @@ export function AboutContactSection() {
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label="X / Twitter"
-                    className="smooth-btn inline-flex h-11 w-11 items-center justify-center rounded-xl border border-stone-800/35 bg-[#f8f4ec]/90 text-sm font-semibold text-stone-900 backdrop-blur-sm hover:border-[#9f2d2d]/55 hover:text-[#8c2d2d] dark:border-teal-300/25 dark:bg-[#1c2124]/85 dark:text-teal-100 dark:hover:border-teal-300/60 dark:hover:text-teal-300"
+                    className="smooth-btn inline-flex h-11 w-11 items-center justify-center rounded-xl border border-stone-800/35 bg-[#f8f4ec]/90 text-sm font-semibold text-stone-900 backdrop-blur-sm hover:border-[#9f2d2d]/55 hover:text-[#8c2d2d] dark:border-stone-600/70 dark:bg-stone-900/80 dark:text-stone-100 dark:hover:border-rose-400/55 dark:hover:text-rose-400"
                   >
                     𝕏
                   </a>
@@ -144,7 +144,7 @@ export function AboutContactSection() {
                   <a
                     href={PROFILE.email}
                     aria-label="Email Ayushman Panda"
-                    className="smooth-btn inline-flex h-11 w-11 items-center justify-center rounded-xl border border-stone-800/35 bg-[#f8f4ec]/90 text-stone-900 backdrop-blur-sm hover:border-[#9f2d2d]/55 hover:text-[#8c2d2d] dark:border-amber-200/25 dark:bg-[#221d26]/85 dark:text-amber-100 dark:hover:border-amber-300/60 dark:hover:text-amber-300"
+                    className="smooth-btn inline-flex h-11 w-11 items-center justify-center rounded-xl border border-stone-800/35 bg-[#f8f4ec]/90 text-stone-900 backdrop-blur-sm hover:border-[#9f2d2d]/55 hover:text-[#8c2d2d] dark:border-stone-600/70 dark:bg-stone-900/80 dark:text-stone-100 dark:hover:border-rose-400/55 dark:hover:text-rose-400"
                   >
                     <Mail className="h-4 w-4" />
                   </a>

@@ -26,7 +26,7 @@ export function SkillsSection() {
           {SKILL_CATEGORIES.map((category, index) => (
             <BlurReveal key={category.title} delay={index * 0.06}>
               <div className="sketch-card h-full p-5">
-                <h3 className="border-b border-dashed border-stone-300/90 pb-2 font-mono text-xs font-semibold uppercase tracking-wider text-[#8c2d2d] dark:border-amber-200/20 dark:text-amber-300">
+                <h3 className="border-b border-dashed border-stone-300/90 pb-2 font-mono text-xs font-semibold uppercase tracking-wider text-[#8c2d2d] dark:border-stone-700/80 dark:text-rose-400">
                   {category.title}
                 </h3>
                 <ul className="mt-3 flex flex-wrap gap-2">

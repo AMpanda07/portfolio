@@ -32,8 +32,8 @@ export function ProjectsSection() {
               </AnnotatedText>
             </h2>
             <p className="mt-1.5 font-mono text-xs text-stone-600 dark:text-stone-400">
-              Expand any project for architecture notes, key features, and
-              engineering challenges.
+              Expand any project for architecture notes, implemented features,
+              and engineering challenges.
             </p>
           </div>
 
@@ -61,15 +61,28 @@ export function ProjectsSection() {
                       0{index + 1} · {project.category}
                     </span>
 
-                    <a
-                      href={project.repoUrl}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="inline-flex items-center gap-1 font-mono text-xs text-stone-700 underline decoration-stone-400 underline-offset-4 hover:text-stone-950 dark:text-stone-300 dark:hover:text-stone-100"
-                    >
-                      <span>GitHub</span>
-                      <ArrowUpRight className="h-3.5 w-3.5" />
-                    </a>
+                    <div className="flex items-center gap-4">
+                      {project.liveUrl && (
+                        <a
+                          href={project.liveUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-1 font-mono text-xs text-[#8c2d2d] underline decoration-[#8c2d2d]/50 underline-offset-4 hover:text-[#6e1f1f] dark:text-rose-400 dark:hover:text-rose-300"
+                        >
+                          <span>Live Demo</span>
+                          <ArrowUpRight className="h-3.5 w-3.5" />
+                        </a>
+                      )}
+                      <a
+                        href={project.repoUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1 font-mono text-xs text-stone-700 underline decoration-stone-400 underline-offset-4 hover:text-stone-950 dark:text-stone-300 dark:hover:text-stone-100"
+                      >
+                        <span>GitHub</span>
+                        <ArrowUpRight className="h-3.5 w-3.5" />
+                      </a>
+                    </div>
                   </div>
 
                   <div className="border-l-2 border-stone-800/70 pl-3.5 dark:border-stone-400">
@@ -81,13 +94,11 @@ export function ProjectsSection() {
                     </p>
                   </div>
 
-                  {/* Architecture Sketch Bar */}
                   <div className="flex items-start gap-2 border border-dashed border-stone-400/80 bg-[#f4efe6]/80 px-3 py-2 font-mono text-[11px] text-stone-700 dark:border-stone-700 dark:bg-stone-950/60 dark:text-stone-300">
                     <Layers className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#8c2d2d] dark:text-rose-400" />
                     <span>{project.architecture}</span>
                   </div>
 
-                  {/* Expandable Case Study */}
                   {isExpanded && (
                     <div className="grid gap-6 border-t border-dashed border-stone-300 pt-4 dark:border-stone-700 md:grid-cols-12">
                       <div className="space-y-2 md:col-span-4">
@@ -153,7 +164,7 @@ export function ProjectsSection() {
                       aria-expanded={isExpanded}
                       className="inline-flex min-h-[38px] items-center gap-1.5 border border-stone-800 bg-[#f4efe6] px-3 py-1 font-mono text-xs text-stone-900 transition-colors hover:bg-stone-200/70 dark:border-stone-500 dark:bg-stone-900 dark:text-stone-100 dark:hover:bg-stone-800"
                     >
-                      <span>{isExpanded ? "Hide Case Study" : "Case Study"}</span>
+                      <span>{isExpanded ? "Hide Details" : "Case Study"}</span>
                       {isExpanded ? (
                         <ChevronUp className="h-3.5 w-3.5" />
                       ) : (

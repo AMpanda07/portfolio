@@ -19,7 +19,6 @@ function SmallSketchMascot() {
         fill="none"
         className="h-20 w-20 text-stone-800 dark:text-stone-200 sm:h-24 sm:w-24"
       >
-        {/* Sketchy frame */}
         <rect
           x="8"
           y="8"
@@ -31,7 +30,6 @@ function SmallSketchMascot() {
           strokeDasharray="4 3"
           opacity="0.45"
         />
-        {/* Small anime-inspired head & hair silhouette */}
         <path
           d="M30 46 C30 30, 66 30, 66 46 C66 60, 58 67, 48 67 C38 67, 30 60, 30 46 Z"
           stroke="currentColor"
@@ -39,12 +37,10 @@ function SmallSketchMascot() {
           fill="#f8f4ec"
           className="dark:fill-stone-900"
         />
-        {/* Messy anime hair bangs */}
         <path
           d="M28 45 C29 31, 41 24, 52 25 C61 26, 68 33, 68 45 C64 38, 59 36, 55 41 C52 35, 45 35, 41 41 C37 36, 32 38, 28 45 Z"
           fill="currentColor"
         />
-        {/* Headphones band + earcups */}
         <path
           d="M27 46 C27 25, 69 25, 69 46"
           stroke="#9f2d2d"
@@ -53,7 +49,6 @@ function SmallSketchMascot() {
         />
         <rect x="24" y="42" width="6" height="13" rx="2.5" fill="#9f2d2d" />
         <rect x="66" y="42" width="6" height="13" rx="2.5" fill="#9f2d2d" />
-        {/* Eyes & small smile */}
         <circle cx="41" cy="50" r="1.8" fill="currentColor" />
         <circle cx="55" cy="50" r="1.8" fill="currentColor" />
         <path
@@ -62,7 +57,6 @@ function SmallSketchMascot() {
           strokeWidth="1.4"
           strokeLinecap="round"
         />
-        {/* Collar / hoodie hint */}
         <path
           d="M36 68 Q48 75 60 68"
           stroke="currentColor"
@@ -104,8 +98,7 @@ export function HeroSection() {
             <AnnotatedText variant="underline" color="text-[#9f2d2d]" delay={0.3}>
               full-stack applications
             </AnnotatedText>
-            , exploring backend engineering, and integrating AI into practical
-            software.
+            , backend APIs, and reliable web systems.
           </p>
 
           <div className="border-l-2 border-[#8c2d2d] pl-4 dark:border-rose-400">
@@ -156,7 +149,6 @@ export function HeroSection() {
           </div>
         </div>
 
-        {/* Secondary small anime-inspired virtual character signature */}
         <div className="flex justify-start md:col-span-3 md:justify-end">
           <SmallSketchMascot />
         </div>

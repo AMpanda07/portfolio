@@ -1,13 +1,54 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { readCache, writeCache } from "@/services/cacheService";
 
 const inFlightRequests = new Map();
 
+function acquireRequest(cacheKey, fetcher) {
+  const existing = inFlightRequests.get(cacheKey);
+  if (existing && !existing.controller.signal.aborted) {
+    existing.subscribers += 1;
+    return existing;
+  }
+
+  const controller = new AbortController();
+  const entry = {
+    controller,
+    subscribers: 1,
+    promise: null,
+  };
+
+  entry.promise = Promise.resolve()
+    .then(() => fetcher({ signal: controller.signal }))
+    .finally(() => {
+      if (inFlightRequests.get(cacheKey) === entry) {
+        inFlightRequests.delete(cacheKey);
+      }
+    });
+
+  inFlightRequests.set(cacheKey, entry);
+  return entry;
+}
+
+function releaseRequest(cacheKey, entry) {
+  if (!entry) return;
+  entry.subscribers -= 1;
+  if (entry.subscribers <= 0) {
+    entry.controller.abort();
+    if (inFlightRequests.get(cacheKey) === entry) {
+      inFlightRequests.delete(cacheKey);
+    }
+  }
+}
+
 /**
- * Stale-while-revalidate hook backed by localStorage with request deduplication,
- * AbortController cancellation, and guaranteed preservation of valid cached data on error.
+ * Stale-while-revalidate hook backed by localStorage.
+ * - Immediately displays cached data when available.
+ * - Passes AbortController signals through to fetchers.
+ * - Deduplicates concurrent requests per cacheKey.
+ * - Preserves valid cached data on request failures.
+ * - Automatically retries on browser `online` events when empty or stale.
  */
 export function useCachedResource({ cacheKey, ttlMs, fetcher }) {
   const [state, setState] = useState({
@@ -17,64 +58,60 @@ export function useCachedResource({ cacheKey, ttlMs, fetcher }) {
     error: null,
   });
 
-  const mountedRef = useRef(true);
   const fetcherRef = useRef(fetcher);
   fetcherRef.current = fetcher;
 
-  const runFetch = useCallback(
-    async ({ hasCache, cachedData, cachedTimestamp, force = false }) => {
-      if (mountedRef.current) {
-        setState((prev) => ({
-          data: hasCache ? cachedData : prev.data,
-          status: hasCache || prev.data ? "refreshing" : "loading",
-          lastUpdated: hasCache ? cachedTimestamp : prev.lastUpdated,
-          error: null,
-        }));
-      }
+  useEffect(() => {
+    let active = true;
+    let activeEntry = null;
 
-      try {
-        let promise = !force ? inFlightRequests.get(cacheKey) : null;
-        if (!promise) {
-          promise = fetcherRef.current().finally(() => {
-            inFlightRequests.delete(cacheKey);
-          });
-          inFlightRequests.set(cacheKey, promise);
-        }
-
-        const freshData = await promise;
-        const entry = writeCache(cacheKey, freshData);
-
-        if (mountedRef.current) {
-          setState({
-            data: freshData,
-            status: "success",
-            lastUpdated: entry?.timestamp ?? Date.now(),
-            error: null,
-          });
-        }
-      } catch (err) {
-        if (!mountedRef.current) return;
-
-        const message = err instanceof Error ? err.message : "Failed to load data";
+    const startFetch = ({ cachedData, cachedTimestamp }) => {
+      if (active) {
         setState((prev) => {
-          const fallbackData = prev.data ?? (hasCache ? cachedData : null);
-          const fallbackTs = prev.lastUpdated ?? (hasCache ? cachedTimestamp : null);
+          const fallbackData = prev.data ?? cachedData ?? null;
+          const fallbackTs = prev.lastUpdated ?? cachedTimestamp ?? null;
           return {
             data: fallbackData,
-            status: fallbackData ? "stale-error" : "error",
+            status: fallbackData ? "refreshing" : "loading",
             lastUpdated: fallbackTs,
-            error: message,
+            error: null,
           };
         });
       }
-    },
-    [cacheKey],
-  );
 
-  useEffect(() => {
-    mountedRef.current = true;
+      const entry = acquireRequest(cacheKey, (opts) => fetcherRef.current(opts));
+      activeEntry = entry;
+
+      entry.promise
+        .then((freshData) => {
+          const saved = writeCache(cacheKey, freshData);
+          if (!active) return;
+
+          setState({
+            data: freshData,
+            status: "success",
+            lastUpdated: saved?.timestamp ?? Date.now(),
+            error: null,
+          });
+        })
+        .catch((err) => {
+          if (!active || err?.name === "AbortError") return;
+
+          const message = err instanceof Error ? err.message : "Failed to load data";
+          setState((prev) => {
+            const fallbackData = prev.data ?? cachedData ?? null;
+            const fallbackTs = prev.lastUpdated ?? cachedTimestamp ?? null;
+            return {
+              data: fallbackData,
+              status: fallbackData ? "stale-error" : "error",
+              lastUpdated: fallbackTs,
+              error: message,
+            };
+          });
+        });
+    };
+
     const cached = readCache(cacheKey, ttlMs);
-
     if (cached) {
       setState({
         data: cached.data,
@@ -84,33 +121,30 @@ export function useCachedResource({ cacheKey, ttlMs, fetcher }) {
       });
 
       if (cached.isStale) {
-        runFetch({
-          hasCache: true,
-          cachedData: cached.data,
-          cachedTimestamp: cached.timestamp,
-        });
+        startFetch({ cachedData: cached.data, cachedTimestamp: cached.timestamp });
       }
     } else {
-      runFetch({ hasCache: false, cachedData: null, cachedTimestamp: null });
+      startFetch({ cachedData: null, cachedTimestamp: null });
     }
 
-    return () => {
-      mountedRef.current = false;
+    const handleOnline = () => {
+      const latest = readCache(cacheKey, ttlMs);
+      if (!latest || latest.isStale) {
+        startFetch({
+          cachedData: latest?.data ?? null,
+          cachedTimestamp: latest?.timestamp ?? null,
+        });
+      }
     };
-  }, [cacheKey, ttlMs, runFetch]);
 
-  const refresh = useCallback(() => {
-    const cached = readCache(cacheKey, ttlMs);
-    return runFetch({
-      hasCache: Boolean(cached),
-      cachedData: cached?.data ?? state.data,
-      cachedTimestamp: cached?.timestamp ?? state.lastUpdated,
-      force: true,
-    });
-  }, [cacheKey, ttlMs, runFetch, state.data, state.lastUpdated]);
+    window.addEventListener("online", handleOnline);
 
-  return {
-    ...state,
-    refresh,
-  };
+    return () => {
+      active = false;
+      window.removeEventListener("online", handleOnline);
+      releaseRequest(cacheKey, activeEntry);
+    };
+  }, [cacheKey, ttlMs]);
+
+  return state;
 }

@@ -1,6 +1,6 @@
 "use client";
 
-import { Github, Linkedin, Mail } from "lucide-react";
+import { Github, Instagram, Linkedin, Mail } from "lucide-react";
 import { AnnotatedText } from "@/components/ui/annotated-text";
 import { Magnetic } from "@/components/ui/magnetic";
 import { Link001 } from "@/components/ui/skiper-ui/skiper40";
@@ -75,7 +75,7 @@ export function AboutContactSection() {
       <footer id="contact" className="px-4 pb-10 pt-14 sm:px-6 md:pt-20">
         <div className="mx-auto max-w-5xl">
           <div className="grid items-end gap-10 md:grid-cols-12">
-            <div className="space-y-5 md:col-span-6">
+            <div className="space-y-5 md:col-span-7">
               <div>
                 <h2 className="text-3xl font-semibold italic tracking-tight text-stone-900 dark:text-stone-100">
                   <AnnotatedText
@@ -90,6 +90,14 @@ export function AboutContactSection() {
                   Open to internships, backend/full-stack projects, and
                   engineering collaborations.
                 </p>
+                <p className="mt-1 font-mono text-xs text-stone-600 dark:text-stone-400">
+                  <a
+                    href={PROFILE.email}
+                    className="underline decoration-stone-400 underline-offset-4 hover:text-stone-950 dark:hover:text-stone-100"
+                  >
+                    {PROFILE.emailAddress}
+                  </a>
+                </p>
               </div>
 
               <div className="flex flex-wrap items-center gap-3.5">
@@ -97,7 +105,7 @@ export function AboutContactSection() {
                   <a
                     href={PROFILE.github}
                     target="_blank"
-                    rel="noreferrer"
+                    rel="noopener noreferrer"
                     aria-label="GitHub"
                     className="inline-flex h-11 w-11 items-center justify-center rounded-md border border-stone-800 bg-[#f8f4ec] text-stone-900 transition-colors hover:bg-stone-200/70 dark:border-stone-500 dark:bg-stone-900 dark:text-stone-100"
                   >
@@ -109,7 +117,7 @@ export function AboutContactSection() {
                   <a
                     href={PROFILE.linkedin}
                     target="_blank"
-                    rel="noreferrer"
+                    rel="noopener noreferrer"
                     aria-label="LinkedIn"
                     className="inline-flex h-11 w-11 items-center justify-center rounded-md border border-stone-800 bg-[#f8f4ec] text-stone-900 transition-colors hover:bg-stone-200/70 dark:border-stone-500 dark:bg-stone-900 dark:text-stone-100"
                   >
@@ -119,11 +127,13 @@ export function AboutContactSection() {
 
                 <Magnetic intensity={0.3} range={75}>
                   <a
-                    href={PROFILE.email}
-                    aria-label="Email"
+                    href={PROFILE.instagram}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="Instagram"
                     className="inline-flex h-11 w-11 items-center justify-center rounded-md border border-stone-800 bg-[#f8f4ec] text-stone-900 transition-colors hover:bg-stone-200/70 dark:border-stone-500 dark:bg-stone-900 dark:text-stone-100"
                   >
-                    <Mail className="h-4 w-4" />
+                    <Instagram className="h-4 w-4" />
                   </a>
                 </Magnetic>
 
@@ -131,17 +141,27 @@ export function AboutContactSection() {
                   <a
                     href={PROFILE.x}
                     target="_blank"
-                    rel="noreferrer"
-                    aria-label="X"
+                    rel="noopener noreferrer"
+                    aria-label="X / Twitter"
                     className="inline-flex h-11 w-11 items-center justify-center rounded-md border border-stone-800 bg-[#f8f4ec] text-sm font-semibold text-stone-900 transition-colors hover:bg-stone-200/70 dark:border-stone-500 dark:bg-stone-900 dark:text-stone-100"
                   >
                     𝕏
                   </a>
                 </Magnetic>
+
+                <Magnetic intensity={0.3} range={75}>
+                  <a
+                    href={PROFILE.email}
+                    aria-label="Email Ayushman Panda"
+                    className="inline-flex h-11 w-11 items-center justify-center rounded-md border border-stone-800 bg-[#f8f4ec] text-stone-900 transition-colors hover:bg-stone-200/70 dark:border-stone-500 dark:bg-stone-900 dark:text-stone-100"
+                  >
+                    <Mail className="h-4 w-4" />
+                  </a>
+                </Magnetic>
               </div>
             </div>
 
-            <div className="hidden items-center gap-3 pb-4 md:col-span-6 md:flex">
+            <div className="hidden items-center gap-3 pb-4 md:col-span-5 md:flex">
               <span className="h-[1px] flex-1 bg-stone-800/40 dark:bg-stone-600" />
               <span className="text-sm text-stone-800 dark:text-stone-200">
                 ✦

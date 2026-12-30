@@ -5,7 +5,10 @@ import { fetchLeetCodeStats, LEETCODE_CACHE_TTL_MS } from "@/services/leetcodeSe
 import { useCachedResource } from "@/hooks/useCachedResource";
 
 export function useLeetCodeStats(username, ttlMs = LEETCODE_CACHE_TTL_MS) {
-  const fetcher = useCallback(() => fetchLeetCodeStats(username), [username]);
+  const fetcher = useCallback(
+    ({ signal } = {}) => fetchLeetCodeStats(username, { signal }),
+    [username],
+  );
 
   return useCachedResource({
     cacheKey: `leetcode:${username}`,

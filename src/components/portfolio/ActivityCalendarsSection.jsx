@@ -1,7 +1,6 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { RefreshCw, AlertCircle } from "lucide-react";
 import { AnnotatedText } from "@/components/ui/annotated-text";
 import { Link001 } from "@/components/ui/skiper-ui/skiper40";
 import { PROFILE } from "@/data/portfolio";
@@ -90,9 +89,8 @@ function ActivityCard({
   palette,
   state,
 }) {
-  const { data, status, lastUpdated, error, refresh } = state;
+  const { data, status, lastUpdated } = state;
   const formattedTime = formatLastUpdated(lastUpdated);
-  const isBusy = status === "loading" || status === "refreshing";
 
   return (
     <div className="border border-stone-800/80 bg-[#f8f4ec]/70 p-5 dark:border-stone-600 dark:bg-stone-900/50">
@@ -107,13 +105,19 @@ function ActivityCard({
         </div>
 
         <div className="flex flex-wrap items-center gap-3">
-          {status === "refreshing" && (
-            <span className="font-mono text-[11px] text-stone-500 dark:text-stone-400">
-              Refreshing...
+          {status === "refreshing" && data && (
+            <span
+              aria-live="polite"
+              className="font-mono text-[11px] text-stone-500 dark:text-stone-400"
+            >
+              Updating...
             </span>
           )}
-          {status === "stale-error" && (
-            <span className="font-mono text-[11px] text-[#8c2d2d] dark:text-rose-400">
+          {status === "stale-error" && data && (
+            <span
+              aria-live="polite"
+              className="font-mono text-[11px] text-[#8c2d2d] dark:text-rose-400"
+            >
               Showing last saved data
             </span>
           )}
@@ -122,17 +126,6 @@ function ActivityCard({
               Updated {formattedTime}
             </span>
           )}
-
-          <button
-            type="button"
-            onClick={refresh}
-            disabled={isBusy}
-            aria-label={`Refresh ${title}`}
-            className="inline-flex min-h-[34px] items-center gap-1.5 border border-stone-700/70 bg-[#f4efe6] px-2.5 py-1 font-mono text-[11px] text-stone-800 transition-colors hover:bg-stone-200/70 disabled:opacity-50 dark:border-stone-600 dark:bg-stone-900 dark:text-stone-200 dark:hover:bg-stone-800"
-          >
-            <RefreshCw className={`h-3 w-3 ${isBusy ? "animate-spin" : ""}`} />
-            <span>Refresh</span>
-          </button>
 
           <Link001
             href={profileUrl}
@@ -146,23 +139,10 @@ function ActivityCard({
       {status === "loading" && !data && <HeatmapSkeleton />}
 
       {status === "error" && !data && (
-        <div className="flex flex-wrap items-center justify-between gap-4 border border-dashed border-stone-400 bg-[#f4efe6]/70 px-4 py-5 dark:border-stone-700 dark:bg-stone-950/40">
-          <div className="flex items-center gap-2.5 text-sm text-stone-700 dark:text-stone-300">
-            <AlertCircle className="h-4 w-4 shrink-0 text-[#8c2d2d] dark:text-rose-400" />
-            <span>
-              Unable to load {title.toLowerCase()} right now
-              {error ? ` (${error})` : ""}.
-            </span>
-          </div>
-          <button
-            type="button"
-            onClick={refresh}
-            className="inline-flex min-h-[36px] items-center gap-1.5 border border-stone-900 bg-stone-900 px-3.5 py-1.5 font-mono text-xs text-[#f4efe6] hover:bg-stone-800 dark:border-stone-200 dark:bg-stone-100 dark:text-stone-900"
-          >
-            <RefreshCw className="h-3.5 w-3.5" />
-            Retry
-          </button>
-        </div>
+        <p className="border border-dashed border-stone-400/70 bg-[#f4efe6]/70 px-4 py-6 font-mono text-xs text-stone-600 dark:border-stone-700 dark:bg-stone-950/40 dark:text-stone-400">
+          Activity data is temporarily unavailable. It will update automatically
+          once the upstream API responds.
+        </p>
       )}
 
       {data && (
@@ -205,7 +185,7 @@ export function ActivityCalendarsSection() {
             </AnnotatedText>
           </h2>
           <span className="font-mono text-xs text-stone-500 dark:text-stone-400">
-            last 12 months · cached locally
+            last 12 months
           </span>
         </div>
 

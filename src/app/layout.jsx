@@ -1,23 +1,30 @@
 import "./globals.css";
 
+const SITE_URL = "https://ayushman-panda-portfolio.vercel.app";
+
 export const metadata = {
-  title: "Ayushman Panda — Software Engineer & CS Undergrad",
+  metadataBase: new URL(SITE_URL),
+  alternates: {
+    canonical: "/",
+  },
+  title: "Ayushman Panda — Full-Stack Developer & CS Undergrad",
   description:
-    "Portfolio of Ayushman Panda (AMpanda07) — Computer Science student building full-stack applications, exploring backend engineering, and integrating AI into practical software.",
+    "Portfolio of Ayushman Panda (AMpanda07) — Computer Science student building full-stack web applications, REST APIs, and reliable backend systems.",
   keywords: [
     "Ayushman Panda",
     "AMpanda07",
     "Full-Stack Developer",
     "Backend Engineering",
+    "REST API",
     "MERN",
     "Next.js",
     "Portfolio",
   ],
   openGraph: {
-    title: "Ayushman Panda — Software Engineer & CS Undergrad",
+    title: "Ayushman Panda — Full-Stack Developer & CS Undergrad",
     description:
-      "Computer Science student building full-stack applications, exploring backend engineering, and integrating AI into practical software.",
-    url: "https://ayushman-panda-portfolio-ayushmans-projects-254c2b11.vercel.app",
+      "Computer Science student building full-stack web applications, REST APIs, and reliable backend systems.",
+    url: `${SITE_URL}/`,
     siteName: "Ayushman Panda Portfolio",
     type: "website",
   },

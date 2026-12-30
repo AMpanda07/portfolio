@@ -4,6 +4,7 @@ import { Github, Instagram, Linkedin, Mail } from "lucide-react";
 import { AnnotatedText } from "@/components/ui/annotated-text";
 import { Magnetic } from "@/components/ui/magnetic";
 import { Link001 } from "@/components/ui/skiper-ui/skiper40";
+import { BlurReveal } from "@/components/portfolio/MotionPrimitives";
 import { PROFILE } from "@/data/portfolio";
 
 export function AboutContactSection() {
@@ -11,10 +12,10 @@ export function AboutContactSection() {
     <>
       <section
         id="about"
-        className="border-b border-stone-800/25 px-4 py-14 dark:border-stone-700/60 sm:px-6 md:py-20"
+        className="border-b border-stone-800/20 px-4 py-16 dark:border-stone-700/50 sm:px-6 md:py-20"
       >
         <div className="mx-auto max-w-5xl">
-          <div className="max-w-3xl space-y-5">
+          <BlurReveal className="max-w-3xl space-y-5">
             <h2 className="text-3xl font-semibold italic tracking-tight text-stone-900 dark:text-stone-100">
               <AnnotatedText
                 variant="underline"
@@ -37,7 +38,7 @@ export function AboutContactSection() {
               {PROFILE.interests.map((trait) => (
                 <span
                   key={trait}
-                  className="rounded-full border border-stone-800/80 bg-[#f8f4ec] px-3.5 py-1 text-xs italic text-stone-800 dark:border-stone-600 dark:bg-stone-900 dark:text-stone-200"
+                  className="smooth-pill bg-[#f8f4ec]/90 px-3.5 py-1 text-xs italic text-stone-800 dark:bg-stone-900/80 dark:text-stone-200"
                 >
                   {trait}
                 </span>
@@ -45,20 +46,26 @@ export function AboutContactSection() {
             </div>
 
             <div className="flex flex-wrap items-center gap-6 pt-2 text-sm italic text-stone-800 dark:text-stone-200">
-              <Link001 href={PROFILE.liveUrl} className="min-h-[44px]">
+              <Link001
+                href={PROFILE.liveUrl}
+                className="min-h-[44px] transition-colors hover:text-[#8c2d2d] dark:hover:text-rose-400"
+              >
                 Live Site
               </Link001>
-              <Link001 href={PROFILE.repoUrl} className="min-h-[44px]">
+              <Link001
+                href={PROFILE.repoUrl}
+                className="min-h-[44px] transition-colors hover:text-[#8c2d2d] dark:hover:text-rose-400"
+              >
                 GitHub Repo
               </Link001>
             </div>
-          </div>
+          </BlurReveal>
         </div>
       </section>
 
-      <footer id="contact" className="px-4 pb-10 pt-14 sm:px-6 md:pt-20">
+      <footer id="contact" className="px-4 pb-10 pt-16 sm:px-6 md:pt-20">
         <div className="mx-auto max-w-5xl">
-          <div className="grid items-end gap-10 md:grid-cols-12">
+          <BlurReveal className="grid items-end gap-10 md:grid-cols-12">
             <div className="space-y-5 md:col-span-7">
               <div>
                 <h2 className="text-3xl font-semibold italic tracking-tight text-stone-900 dark:text-stone-100">
@@ -77,7 +84,7 @@ export function AboutContactSection() {
                 <p className="mt-1 font-mono text-xs text-stone-600 dark:text-stone-400">
                   <a
                     href={PROFILE.email}
-                    className="underline decoration-stone-400 underline-offset-4 hover:text-stone-950 dark:hover:text-stone-100"
+                    className="underline decoration-stone-400 underline-offset-4 transition-colors hover:text-[#8c2d2d] hover:decoration-[#8c2d2d] dark:hover:text-rose-400"
                   >
                     {PROFILE.emailAddress}
                   </a>
@@ -91,7 +98,7 @@ export function AboutContactSection() {
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label="GitHub"
-                    className="inline-flex h-11 w-11 items-center justify-center rounded-md border border-stone-800 bg-[#f8f4ec] text-stone-900 transition-colors hover:bg-stone-200/70 dark:border-stone-500 dark:bg-stone-900 dark:text-stone-100"
+                    className="smooth-btn inline-flex h-11 w-11 items-center justify-center rounded-xl border border-stone-800/35 bg-[#f8f4ec]/90 text-stone-900 backdrop-blur-sm hover:border-[#9f2d2d]/55 hover:text-[#8c2d2d] dark:border-stone-600/70 dark:bg-stone-900/80 dark:text-stone-100 dark:hover:border-rose-400/55 dark:hover:text-rose-400"
                   >
                     <Github className="h-4 w-4" />
                   </a>
@@ -103,7 +110,7 @@ export function AboutContactSection() {
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label="LinkedIn"
-                    className="inline-flex h-11 w-11 items-center justify-center rounded-md border border-stone-800 bg-[#f8f4ec] text-stone-900 transition-colors hover:bg-stone-200/70 dark:border-stone-500 dark:bg-stone-900 dark:text-stone-100"
+                    className="smooth-btn inline-flex h-11 w-11 items-center justify-center rounded-xl border border-stone-800/35 bg-[#f8f4ec]/90 text-stone-900 backdrop-blur-sm hover:border-[#9f2d2d]/55 hover:text-[#8c2d2d] dark:border-stone-600/70 dark:bg-stone-900/80 dark:text-stone-100 dark:hover:border-rose-400/55 dark:hover:text-rose-400"
                   >
                     <Linkedin className="h-4 w-4" />
                   </a>
@@ -115,7 +122,7 @@ export function AboutContactSection() {
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label="Instagram"
-                    className="inline-flex h-11 w-11 items-center justify-center rounded-md border border-stone-800 bg-[#f8f4ec] text-stone-900 transition-colors hover:bg-stone-200/70 dark:border-stone-500 dark:bg-stone-900 dark:text-stone-100"
+                    className="smooth-btn inline-flex h-11 w-11 items-center justify-center rounded-xl border border-stone-800/35 bg-[#f8f4ec]/90 text-stone-900 backdrop-blur-sm hover:border-[#9f2d2d]/55 hover:text-[#8c2d2d] dark:border-stone-600/70 dark:bg-stone-900/80 dark:text-stone-100 dark:hover:border-rose-400/55 dark:hover:text-rose-400"
                   >
                     <Instagram className="h-4 w-4" />
                   </a>
@@ -127,7 +134,7 @@ export function AboutContactSection() {
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label="X / Twitter"
-                    className="inline-flex h-11 w-11 items-center justify-center rounded-md border border-stone-800 bg-[#f8f4ec] text-sm font-semibold text-stone-900 transition-colors hover:bg-stone-200/70 dark:border-stone-500 dark:bg-stone-900 dark:text-stone-100"
+                    className="smooth-btn inline-flex h-11 w-11 items-center justify-center rounded-xl border border-stone-800/35 bg-[#f8f4ec]/90 text-sm font-semibold text-stone-900 backdrop-blur-sm hover:border-[#9f2d2d]/55 hover:text-[#8c2d2d] dark:border-stone-600/70 dark:bg-stone-900/80 dark:text-stone-100 dark:hover:border-rose-400/55 dark:hover:text-rose-400"
                   >
                     𝕏
                   </a>
@@ -137,7 +144,7 @@ export function AboutContactSection() {
                   <a
                     href={PROFILE.email}
                     aria-label="Email Ayushman Panda"
-                    className="inline-flex h-11 w-11 items-center justify-center rounded-md border border-stone-800 bg-[#f8f4ec] text-stone-900 transition-colors hover:bg-stone-200/70 dark:border-stone-500 dark:bg-stone-900 dark:text-stone-100"
+                    className="smooth-btn inline-flex h-11 w-11 items-center justify-center rounded-xl border border-stone-800/35 bg-[#f8f4ec]/90 text-stone-900 backdrop-blur-sm hover:border-[#9f2d2d]/55 hover:text-[#8c2d2d] dark:border-stone-600/70 dark:bg-stone-900/80 dark:text-stone-100 dark:hover:border-rose-400/55 dark:hover:text-rose-400"
                   >
                     <Mail className="h-4 w-4" />
                   </a>
@@ -146,20 +153,22 @@ export function AboutContactSection() {
             </div>
 
             <div className="hidden items-center gap-3 pb-4 md:col-span-5 md:flex">
-              <span className="h-[1px] flex-1 bg-stone-800/40 dark:bg-stone-600" />
+              <span className="h-[1px] flex-1 bg-stone-800/30 dark:bg-stone-600/70" />
               <span className="text-sm text-stone-800 dark:text-stone-200">
                 ✦
               </span>
-              <span className="h-[1px] flex-1 bg-stone-800/40 dark:bg-stone-600" />
+              <span className="h-[1px] flex-1 bg-stone-800/30 dark:bg-stone-600/70" />
             </div>
-          </div>
+          </BlurReveal>
 
-          <div className="mt-12 flex flex-col items-center justify-between gap-2 border-t border-stone-800/35 pt-5 text-xs italic text-stone-600 dark:border-stone-700/60 dark:text-stone-400 sm:flex-row">
-            <span>© 2026 Ayushman Panda. All rights reserved.</span>
-            <span className="inline-flex items-center gap-1.5">
-              Keep Going... <span>✦</span>
-            </span>
-          </div>
+          <BlurReveal delay={0.1}>
+            <div className="mt-12 flex flex-col items-center justify-between gap-2 border-t border-stone-800/20 pt-5 text-xs italic text-stone-600 dark:border-stone-700/50 dark:text-stone-400 sm:flex-row">
+              <span>© 2026 Ayushman Panda. All rights reserved.</span>
+              <span className="inline-flex items-center gap-1.5">
+                Keep Going... <span>✦</span>
+              </span>
+            </div>
+          </BlurReveal>
         </div>
       </footer>
     </>

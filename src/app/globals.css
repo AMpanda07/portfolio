@@ -12,6 +12,8 @@
   body {
     background-color: #f4efe6;
     color: #1c1917;
+    transition: background-color 350ms cubic-bezier(0.22, 1, 0.36, 1),
+      color 350ms cubic-bezier(0.22, 1, 0.36, 1);
   }
   html.dark body {
     background-color: #141311;
@@ -36,6 +38,89 @@ html.dark .bg-paper-texture {
     radial-gradient(rgba(214, 211, 209, 0.06) 1px, transparent 0),
     linear-gradient(to bottom, rgba(28, 25, 23, 0.4), rgba(17, 16, 14, 0.6));
   background-size: 24px 24px, 100% 100%;
+}
+
+/* Smooth rounded paper-and-ink card with gentle blur & hover lift */
+.sketch-card {
+  border-radius: 0.875rem;
+  border: 1px solid rgba(41, 37, 36, 0.24);
+  background-color: rgba(248, 244, 236, 0.78);
+  backdrop-filter: blur(4px);
+  box-shadow: 0 1px 2px rgba(28, 25, 23, 0.04);
+  transition:
+    transform 300ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 300ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 300ms cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 300ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.sketch-card:hover {
+  transform: translateY(-2px);
+  border-color: rgba(159, 45, 45, 0.42);
+  background-color: rgba(252, 250, 245, 0.92);
+  box-shadow:
+    0 12px 28px -12px rgba(28, 25, 23, 0.14),
+    0 2px 6px rgba(159, 45, 45, 0.05);
+}
+
+html.dark .sketch-card {
+  border-color: rgba(168, 162, 158, 0.24);
+  background-color: rgba(28, 25, 23, 0.62);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.28);
+}
+
+html.dark .sketch-card:hover {
+  border-color: rgba(244, 63, 94, 0.38);
+  background-color: rgba(34, 30, 27, 0.82);
+  box-shadow:
+    0 14px 32px -14px rgba(0, 0, 0, 0.55),
+    0 2px 10px rgba(244, 63, 94, 0.08);
+}
+
+/* Smooth hover pill */
+.smooth-pill {
+  border-radius: 9999px;
+  border: 1px solid rgba(68, 64, 60, 0.28);
+  transition:
+    transform 220ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 220ms cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 220ms cubic-bezier(0.22, 1, 0.36, 1),
+    color 220ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.smooth-pill:hover {
+  transform: translateY(-1px);
+  border-color: rgba(159, 45, 45, 0.55);
+  background-color: rgba(159, 45, 45, 0.06);
+}
+
+html.dark .smooth-pill {
+  border-color: rgba(168, 162, 158, 0.28);
+}
+
+html.dark .smooth-pill:hover {
+  border-color: rgba(244, 63, 94, 0.45);
+  background-color: rgba(244, 63, 94, 0.1);
+}
+
+/* Tactile button smoothness */
+.smooth-btn {
+  border-radius: 0.75rem;
+  transition:
+    transform 240ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 240ms cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 240ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 240ms cubic-bezier(0.22, 1, 0.36, 1),
+    color 240ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.smooth-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 8px 20px -10px rgba(28, 25, 23, 0.28);
+}
+
+.smooth-btn:active {
+  transform: translateY(0px) scale(0.98);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -93,5 +178,5 @@ html.dark .bg-paper-texture {
   --border: #292524;
   --input: #292524;
   --ring: #292524;
-  --radius: 0.25rem;
+  --radius: 0.75rem;
 }

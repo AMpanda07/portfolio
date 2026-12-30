@@ -2,10 +2,9 @@
 
 import { useState, useEffect } from "react";
 import { AnimatePresence, motion } from "motion/react";
-import { Menu, Moon, Sun, Volume2, VolumeX, X } from "lucide-react";
+import { Menu, Moon, Sun, X } from "lucide-react";
 import { AnnotatedText } from "@/components/ui/annotated-text";
 import { Link000 } from "@/components/ui/skiper-ui/skiper40";
-import { useSoundEffects } from "@/components/portfolio/SoundEffectsProvider";
 import { PROFILE } from "@/data/portfolio";
 
 const NAV_LINKS = [
@@ -20,7 +19,6 @@ const NAV_LINKS = [
 export function Navbar() {
   const [dark, setDark] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
-  const { soundEnabled, toggleSound } = useSoundEffects();
 
   useEffect(() => {
     setDark(document.documentElement.classList.contains("dark"));
@@ -64,21 +62,6 @@ export function Navbar() {
         </nav>
 
         <div className="flex items-center gap-2">
-          <button
-            type="button"
-            data-sound-toggle="true"
-            onClick={toggleSound}
-            aria-label={soundEnabled ? "Mute click sounds" : "Enable click sounds"}
-            title={soundEnabled ? "Sound on" : "Sound off"}
-            className="smooth-btn inline-flex h-10 w-10 items-center justify-center rounded-full border border-stone-800/35 bg-[#f8f4ec]/90 text-stone-800 hover:border-[#9f2d2d]/50 hover:text-[#8c2d2d] dark:border-stone-600/70 dark:bg-stone-900/80 dark:text-stone-200 dark:hover:border-rose-400/50 dark:hover:text-rose-300"
-          >
-            {soundEnabled ? (
-              <Volume2 className="h-4 w-4" />
-            ) : (
-              <VolumeX className="h-4 w-4 opacity-60" />
-            )}
-          </button>
-
           <button
             type="button"
             onClick={toggleTheme}
